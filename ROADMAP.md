@@ -1,6 +1,6 @@
 # ck: Product Roadmap
 
-> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-11-25.
+> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-11-28.
 
 ---
 
@@ -43,8 +43,9 @@
 - A README that sells ck (2026-11-17, no version change): the front page speaks to Claude users with a product idea who are not developers. Four selling points lead (you are the CEO; direct technical team members; established product lifecycle workflows; better accuracy and lower costs), then a short section for each, what you can do today and what is coming, and how to start. A roadmap table with check marks, versions and dates closes the page, and the full command reference sits below. It shows ck as actively developed and cites only recorded numbers ([code-katz/ck#103](https://github.com/code-katz/ck/pull/103), [#104](https://github.com/code-katz/ck/pull/104)).
 - Robin's card loop, `/ck:cards` (0.1.45): when a bug is fixed, Robin re-tests just the steps that caught it and marks it verified or re-opens it. A bug a journey card catches starts with a `Test case:` line naming its rows (`09-D4`), as d20mob's bugs already do; the merge of its fix labels it `to verify`; `/ck:cards verify` lists those bugs and offers one card for a Robin session that re-runs only their cards, stops each at its last named row, and labels each bug `verified` or re-opens it with what Robin saw. Each run rebuilds the project's bug list page from GitHub, with its new pills. d20mob and hireling have both labels; in d20mob the list finds 15 bugs on 9 cards, all closed on 2026-11-19 ([code-katz/ck#109](https://github.com/code-katz/ck/pull/109) to [#113](https://github.com/code-katz/ck/pull/113)).
 - A verify for a group (0.1.46): `/ck:cards verify` takes issue numbers, epics (an epic stands for its sub-issues) or a file, mixed freely, and lists only that group's bugs, with every other issue in it shown as "no card". A bug's row is read from its Test Case issue field first, then its `Test case:` line, and `/ck:issue` fills in the field when the project has one. Asked for when the first real use, re-checking d20mob's epic 728, could not be narrowed to the epic; `verify 728` now lists 3 bugs on 3 cards and 8 with no card ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)).
-- Main is at 0.1.46. Each release is a branch from main, a pull request into main, a tag on main, and a GitHub release, in the steps `RELEASING.md` lists. The tests run on every pull request.
-- Two channels: stable (the `code-katz` marketplace) and ck-next (a local marketplace, used by d20mob, hireling and the ck folder), both on `v0.1.47` since 2026-11-25. On Will's Mac every ck-next install record is on 0.1.47. A fresh session in ck, d20mob and hireling loads it from ck-next, and one in a folder without a project install loads it from stable. Rollback in a project is two commands.
+- Tasks and issue forms in `/ck:issue` (0.1.48): a report is a bug, a feature or a task, and a task uses the repository's task form or plain headings (What to do, Why, Done when) with the `(task) ` title. Every bug carries a Test case, its card rows or `none`, and `/ck:cards` reads `none` as no card and rows under a form's Test case box too. `/ck:issue` never sets `to verify` or `verified`. `/ck:issue templates` writes the bug, feature and task forms a repository lacks, adds a Test case box to its bug form, makes the two labels, and lists the issue types and field to add in GitHub's settings, all shown first and written only on `write`. Asked for when d20mob's #980 and #639, two tasks, were filed under the feature form; in d20mob it offers the task form and the bug form's Test case box, and nothing has been written there yet ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)).
+- Main is at 0.1.48. Each release is a branch from main, a pull request into main, a tag on main, and a GitHub release, in the steps `RELEASING.md` lists. The tests run on every pull request.
+- Two channels: stable (the `code-katz` marketplace) and ck-next (a local marketplace, used by d20mob, hireling and the ck folder), stable on `v0.1.47` since 2026-11-25 and ck-next on `v0.1.48` since 2026-11-28. On Will's Mac every ck-next install record is on 0.1.48. A fresh session in ck, d20mob and hireling loads it from ck-next, and one in a folder without a project install loads it from stable. Rollback in a project is two commands.
 
 **What's missing or fragile:**
 - The memory gate has not yet been tried in an interactive session.
@@ -114,7 +115,8 @@ ck reaches projects from two places. **Stable** is the `code-katz` marketplace o
 | 0.1.44 | 2026-11-16 | ck no longer reads or writes a separate release log: its rules, release steps and commands drop it ([code-katz/ck#100](https://github.com/code-katz/ck/pull/100)) | Tag `v0.1.44` |
 | 0.1.45 | 2026-11-19 | Robin's card loop, `/ck:cards`: re-run only the cards behind fixed bugs, and mark each one verified or re-open it ([code-katz/ck#113](https://github.com/code-katz/ck/pull/113)) | Tag `v0.1.45` |
 | 0.1.46 | 2026-11-19 | `/ck:cards verify` takes a group (issue numbers, epics, a file); a bug's row comes from its Test Case field first ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)) | Tag `v0.1.46`; **stable** and **ck-next** |
-| 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47`; **stable** and **ck-next** |
+| 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47`; **stable** |
+| 0.1.48 | 2026-11-28 | `/ck:issue` files tasks, puts a Test case (rows or `none`) on every bug, leaves the check labels to `/ck:cards`, and with `templates` sets up a repository's issue forms and labels ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)) | Tag `v0.1.48`; **ck-next** |
 
 ---
 
@@ -206,6 +208,24 @@ Later: the code-quality review command; template changes reach projects; the lea
 ---
 
 ## Revision History
+
+## [2026-11-28] 0.1.48 shipped: tasks, a Test case on every bug, and issue templates
+
+**Change Type:** `update`
+**Triggered by:** `user`
+**Items Affected:** Current State Snapshot, Releases
+
+### What Changed
+0.1.48 is added to Releases ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)), on ck-next; stable stays on 0.1.47 until your word. `/ck:issue` sorts a report into a bug, a feature or a task; every bug carries a Test case, its card rows or `none`; it never sets `to verify` or `verified`; and `/ck:issue templates` sets up a repository's issue forms, the Test case box and the two labels on the word `write`. A merged fix now labels `to verify` only a bug that names rows. The release check passed: a fresh session in ck, d20mob and hireling loads 0.1.48, and in d20mob the cards script lists #980 and #639 as no card and `templates` offers the task form and the bug form's Test case box, writing nothing. The two-channel line now reads stable on 0.1.47 and ck-next on 0.1.48.
+
+### Why
+d20mob's #980 and #639 are tasks filed under the feature form, because no task form existed. Will settled this build from 2026-11-26 to 2026-11-28.
+
+### Open Questions Resolved / Added
+- Resolved: none.
+- Added: whether to run `/ck:issue templates` in d20mob and write its task form, on your word.
+
+---
 
 ## [2026-11-25] 0.1.47 shipped: Sable; stable on 0.1.47
 
