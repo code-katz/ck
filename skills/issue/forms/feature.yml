@@ -1,0 +1,18 @@
+name: Feature
+description: Something the product does not do yet, and should.
+title: "(feature) "
+type: Feature
+body:
+  - type: textarea
+    id: what_you_want
+    attributes:
+      label: What you want
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What it would let you do.
+    validations:
+      required: false

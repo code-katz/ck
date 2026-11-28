@@ -1034,7 +1034,7 @@ out=$(cards merged 7)
 c=$(changes)
 [[ "$out" == '#12 to verify' && "$c" == 'issue edit 12 --repo o/d20 --add-label to verify --remove-label verified' ]] \
   && calls | grep -qx 'pr view 7 --json closingIssuesReferences' \
-  && ok "after a merge: each issue the pull request closed with a Test case: line gets to verify, in its own repository; one without is left alone" \
+  && ok "after a merge: each issue the pull request closed with a row gets to verify, in its own repository; one with none or no line is left alone" \
   || fail "merged: printed '$out', calls $c"
 out=$(CARDS_FAIL=1 cards merged 7 2>"$TMP/cardserr"); rc=$?
 [[ $rc -eq 1 && $(wc -l <<<"$out") -eq 1 && ! -s "$TMP/cardserr" ]] && ok "a failed gh call prints one line and exits 1, with no traceback" \
@@ -1072,6 +1072,13 @@ out=$(cards field 17 09-B2,02-C3)
 : > "$CARDS_LOG"
 out=$(CARDS_NOFIELD=1 cards field 17 09-B2)
 [[ "$out" == 'no field' ]] && ! calls | grep -q mutation && ok "field: with no Test Case field it sets nothing and says so" || fail "field without one: '$out'"
+: > "$CARDS_LOG"
+out=$(cards field 17 none)
+[[ "$out" == '#17 field none' ]] && calls | grep -q ' -f issue=I_17 -f field=IFT_case -f value=none$' \
+  && ok "field: a bug no card caught sets the field to none" || fail "field none: '$out', $(calls)"
+out=$(cards list 38 39 43 44)
+[[ "$out" == $'bug\t#43\t05-B1,06-C2\tRows under the form\'s heading\ncard\t05\t05-B1\t#43\ncard\t06\t06-C2\t#43\nno card\t#38\tField says none\nno card\t#39\tLine says none, field empty\nno card\t#44\tHeading says none' ]] \
+  && ok "list: none in the field, the line or the form's Test case heading is no card, and rows under that heading are read" || fail "list none: $out"
 # The page's pills, per issue: each pill's class, a linked pill's pull request, and the rows a test case pill names.
 pills() { python3 - "$1" <<'EOF'
 import re, sys
@@ -1098,6 +1105,27 @@ got=$(pills "$TMP/cards/page.html")
 [[ "$out" == new && "$(cards page --link https://claude.ai/artifact/abc)" == saved && "$(cards page --out "$TMP/cards/page.html")" == https://claude.ai/artifact/abc ]] \
   && ! cards page --link https://example.com/x >/dev/null \
   && ok "page: prints new until a claude.ai link is saved, then that link; any other link is refused" || fail "page link: first '$out'"
+
+# /ck:issue templates: only missing forms, the Test case input added to a bug form that lacks one, only missing labels.
+tpl() { (cd "$1" && GH_HOST=stand-in.invalid GH_TOKEN=none PATH="$TMP/cardsbin:$PATH" python3 "$REPO_DIR/skills/issue/templates.py" "${@:2}"); }
+T="$TMP/tplrepo/.github/ISSUE_TEMPLATE"; mkdir -p "$T"
+printf 'name: Bug report\ndescription: A fault.\ntitle: "[Bug] "\nlabels: ["bug"]\nbody:\n    - type: textarea\n      id: what\n      attributes:\n        label: What happened\n' > "$T/bug_report.yml"
+printf 'name: Wish\ntype: Feature\nbody:\n  - type: textarea\n    attributes:\n      label: What\n' > "$T/idea.yml"
+before=$(cat "$T/bug_report.yml"); : > "$CARDS_LOG"
+out=$(CARDS_LABELS=bug,verified tpl "$TMP/tplrepo")
+[[ "$(grep -v '^settings:' <<<"$out")" == $'write .github/ISSUE_TEMPLATE/task.yml\nadd Test case to .github/ISSUE_TEMPLATE/bug_report.yml\nlabel to verify' ]] \
+  && [[ $(grep -c '^settings:' <<<"$out") == 1 && ! -e "$T/task.yml" && "$(cat "$T/bug_report.yml")" == "$before" ]] && ! calls | grep -q 'label create' \
+  && ok "templates: shows only the missing task form, the Test case input, the missing label and the missing Task type, and writes nothing" || fail "templates shown: $out"
+out=$(CARDS_LABELS=bug,verified tpl "$TMP/tplrepo" write)
+added=$(diff <(printf '%s\n' "$before") "$T/bug_report.yml" | grep -c '^>')
+[[ $(ls "$T" | wc -l) -eq 3 ]] && cmp -s "$T/task.yml" skills/issue/forms/task.yml && [[ "$(head -9 "$T/bug_report.yml")" == "$before" && $added == 7 ]] \
+  && grep -q '^    - type: input$' "$T/bug_report.yml" && calls | grep -qx 'label create to verify --color fbca04 --description .*' && [[ $(calls | grep -c 'label create') == 1 ]] \
+  && ok "templates write: writes ck's task form, adds the Test case input at the bug form's own indent, changes nothing else, and makes only the missing label" \
+  || fail "templates write: $out; $(ls "$T"); added $added"
+after=$(cat "$T/bug_report.yml")
+out=$(CARDS_LABELS="bug,verified,to verify" tpl "$TMP/tplrepo" write)
+[[ "$(grep -v '^settings:' <<<"$out")" == 'nothing to change' && "$(cat "$T/bug_report.yml")" == "$after" ]] \
+  && ok "templates: a bug form that has the Test case input is left unchanged, and nothing is made twice" || fail "templates again: $out"
 unset CARDS_LOG
 
 # ─── Summary ─────────────────────────────────────────────────────────────────

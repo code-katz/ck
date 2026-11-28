@@ -4,7 +4,8 @@
 CARDS_LOG is the file each call is written to, one JSON list of arguments a line. CARDS_FAIL, when set,
 makes every call that changes an issue (edit, comment, reopen) fail as gh does, with one line on stderr.
 CARDS_NOFIELD, when set, makes the repository have no Test Case field. An issue's "field" is its Test Case
-field's value, and its "subs" are its sub-issues' numbers.
+field's value, and its "subs" are its sub-issues' numbers. CARDS_LABELS, when set, is the repository's label
+names, comma-separated, for `label list`; the issue types are Bug and Feature, with no Task.
 Nothing here reaches GitHub.
 """
 
@@ -47,6 +48,10 @@ if cmd in ("issue edit", "issue comment", "issue reopen"):
     if os.environ.get("CARDS_FAIL"):
         print("HTTP 502: stand-in failure", file=sys.stderr)
         sys.exit(1)
+elif cmd == "label list":
+    print(json.dumps([{"name": n} for n in os.environ.get("CARDS_LABELS", "").split(",") if n]))
+elif cmd == "label create":
+    pass
 elif cmd == "pr view":
     print(json.dumps(load("pr.json")))
 elif cmd == "repo view":
@@ -56,6 +61,10 @@ elif cmd == "api graphql":
     q = fields.get("q", "")
     if fields["query"].startswith("mutation"):
         print(json.dumps({"data": {"setIssueFieldValue": {"clientMutationId": None}}}))
+        sys.exit(0)
+    if "issueTypes(" in fields["query"]:
+        nodes = [{"name": "Bug"}, {"name": "Feature"}]
+        print(json.dumps({"data": {"repository": {"issueTypes": {"nodes": nodes}}}}))
         sys.exit(0)
     if "issueFields(" in fields["query"]:
         nodes = [] if os.environ.get("CARDS_NOFIELD") else [{}, {"id": "IFT_case", "name": "Test Case"}]

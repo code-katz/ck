@@ -6,17 +6,17 @@ Usage, from the repository's top folder:
                                  changes nothing on GitHub. A group is issue numbers, epics (an issue with
                                  sub-issues stands for them) or files (the #N numbers written in them), mixed;
                                  with one, only its bugs, and a `no card` line for each one with no row
-  cards.py field N ROWS          sets issue N's Test Case field to ROWS when the repository has that field
+  cards.py field N ROWS          sets issue N's Test Case field to ROWS, or to `none`, when the repository has that field
   cards.py verified N COMMIT ROWS   adds `verified`, removes `to verify`, comments the rows that passed
   cards.py reopen N FILE         re-opens N, removes both labels, comments the file's text
-  cards.py match ROW             closed `verified` bugs whose Test case: line names ROW
-  cards.py merged PR             after a merge: `to verify` on each issue PR closed that has a Test case: line
+  cards.py match ROW             closed `verified` bugs whose rows name ROW
+  cards.py merged PR             after a merge: `to verify` on each issue PR closed that names a row
   cards.py page --out FILE       writes the project's bug list page from GitHub; prints its saved link, or `new`
   cards.py page --link URL       saves the page's link, kept beside the repository's .git for every worktree
 
 The page shows every open issue, the closed ones of each open epic, and closed ones labelled `to verify`
 or closed in the last 14 days. An issue's rows come from its Test Case field first, then its Test case: line
-(bold or not), and nothing else; besides them it reads only its state, its labels and its sub-issues (and prints its title).
+(bold or not), then the rows under a form's `### Test case` heading, and nothing else; `none` there means no rows; besides them it reads only its state, its labels and its sub-issues (and prints its title).
 A row is NN-Xn, as 09-D4. Every value goes to gh as an argument. Standard library only; a failed gh call prints
 one line and exits 1, never a traceback.
 """
@@ -31,6 +31,7 @@ import sys
 
 TO_VERIFY, VERIFIED = "to verify", "verified"
 LINE = re.compile(r"^\s*(?:\*\*)?Test case:(?:\*\*)?(.*)$", re.M)
+HEADING = re.compile(r"^###\s*Test case\s*\n(.*?)(?=^#{1,3}\s|\Z)", re.M | re.S | re.I)
 ROW = re.compile(r"\b(\d\d)-([A-Z])(\d+)\b")
 
 
@@ -47,8 +48,9 @@ def gh(*args):
 
 
 def rows(body):
-    """The rows the issue's first Test case: line names, in order, once each; None when it has no such line."""
-    m = LINE.search(body or "")
+    """The rows the issue's first Test case: line names, else those under its form's ### Test case heading,
+    in order, once each; [] for `none`; None when it has neither."""
+    m = LINE.search(body or "") or HEADING.search(body or "")
     if not m:
         return None
     text = re.sub(r"\]\([^)]*\)", "]", m.group(1))  # a link's address is not a row
@@ -60,12 +62,15 @@ FIELD_VALUES = """issueFieldValues(first: 20) { nodes { ... on IssueFieldTextVal
 
 
 def case(i):
-    """The issue's rows: its Test Case field when that names a row, else its Test case: line; None when neither."""
+    """The issue's rows: its Test Case field when that names a row ([] when it says none), else its body's;
+    None when neither has any."""
     for v in ((i.get("issueFieldValues") or {}).get("nodes") or []):
         if v and (v.get("field") or {}).get("name") == FIELD:
             rs = list(dict.fromkeys(m.group(0) for m in ROW.finditer(v.get("value") or "")))
             if rs:
                 return rs
+            if (v.get("value") or "").strip().lower() == "none":
+                return []
     return rows(i.get("body"))
 
 
@@ -168,10 +173,10 @@ issueFields: [{fieldId: $field, textValue: $value}]}) { clientMutationId } }"""
 
 
 def field(n, rs):
-    """Sets issue N's Test Case field to the rows, when the repository has that text field."""
-    rs = [r.strip() for r in rs.split(",") if r.strip()]
-    if not rs or not all(ROW.fullmatch(r) for r in rs):
-        raise Failed("rows are NN-Xn, comma-separated, as 09-D4,02-C3")
+    """Sets issue N's Test Case field to the rows, or to none, when the repository has that text field."""
+    rs = ["none"] if rs.strip().lower() == "none" else [r.strip() for r in rs.split(",") if r.strip()]
+    if not rs or not (rs == ["none"] or all(ROW.fullmatch(r) for r in rs)):
+        raise Failed("rows are NN-Xn, comma-separated, as 09-D4,02-C3, or none")
     repo = this_repo()
     owner, name = repo.split("/")
     nodes = json.loads(gh("api", "graphql", "-f", f"query={Q_FIELD}", "-f", f"owner={owner}", "-f", f"name={name}")
@@ -206,12 +211,12 @@ def match(row):
 
 
 def merged(pr):
-    """Lines saying which issues the merged pull request closed and got `to verify`."""
+    """Lines saying which issues the merged pull request closed and got `to verify`: those with a row."""
     refs = json.loads(gh("pr", "view", pr, "--json", "closingIssuesReferences")).get("closingIssuesReferences") or []
     out = []
     for ref in refs:
         n, repo = str(ref["number"]), ref["repository"]["owner"]["login"] + "/" + ref["repository"]["name"]
-        if case(one(repo, n)) is not None:
+        if case(one(repo, n)):
             gh("issue", "edit", n, "--repo", repo, "--add-label", TO_VERIFY, "--remove-label", VERIFIED)
             out.append(f"#{n} to verify")
     return out
