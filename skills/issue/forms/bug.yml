@@ -1,0 +1,39 @@
+name: Bug
+description: Something in the product does not work as it should.
+title: "(bug) "
+type: Bug
+body:
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened
+      description: What you did, and what the product did.
+    validations:
+      required: true
+  - type: textarea
+    id: what_you_expected
+    attributes:
+      label: What you expected
+    validations:
+      required: false
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The screen, page or part of the product.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version or build it happened on.
+    validations:
+      required: false
+  - type: input
+    id: test_case
+    attributes:
+      label: Test case
+      description: The journey card rows that caught it, as NN-Xn (09-D4), comma-separated, or none.
+    validations:
+      required: true

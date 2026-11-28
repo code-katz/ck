@@ -1,0 +1,31 @@
+name: Task
+description: A piece of work someone must do, such as rebalance, audit, clean up, measure or migrate.
+title: "(task) "
+type: Task
+body:
+  - type: textarea
+    id: what_to_do
+    attributes:
+      label: What to do
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: false
+  - type: textarea
+    id: done_when
+    attributes:
+      label: Done when
+      description: How anyone can tell it is finished.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The screen, file or part of the product, when there is one.
+    validations:
+      required: false

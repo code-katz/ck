@@ -57,7 +57,7 @@ Not part of this command, and listed here so its call is in one place. ck's merg
 
 ## 5. The script's calls
 
-Each call is named once, where it is used: `list` (section 2) and `merged` (section 4) here; `match` in `file.md`; `verified` and `reopen` in `verify.md`; `page` in `page.md`; `field` in the issue command's step 8. An issue's rows come from its Test Case field first, then its `Test case:` line (bold or not), and nothing else; besides them the script reads only its state, its labels and its sub-issues. A row is named `NN-Xn`: the card's two digits, a dash, the checkpoint's letter and the row's number, as `09-D4`. A bug never holds both labels after a call.
+Each call is named once, where it is used: `list` (section 2) and `merged` (section 4) here; `match` in `file.md`; `verified` and `reopen` in `verify.md`; `page` in `page.md`; `field` in the issue command's step 8. An issue's rows come from its Test Case field first, then its `Test case:` line (bold or not), then the rows under a form's `### Test case` heading, and nothing else; `none` in any of them means no rows; besides them the script reads only its state, its labels and its sub-issues. A row is named `NN-Xn`: the card's two digits, a dash, the checkpoint's letter and the row's number, as `09-D4`. A bug never holds both labels after a call.
 
 ## 6. Never
 

@@ -6,5 +6,9 @@
  {"number": 34, "title": "An epic inside the epic", "state": "CLOSED", "body": "", "labels": [], "subs": [35]},
  {"number": 35, "title": "Under the inner epic", "state": "CLOSED", "body": "**Test case:** 03-A2", "labels": []},
  {"number": 36, "title": "Still open", "state": "OPEN", "body": "Test case: 03-A1", "labels": []},
- {"number": 37, "title": "Already verified", "state": "CLOSED", "body": "", "labels": [{"name": "verified"}], "field": "03-A3"}
+ {"number": 37, "title": "Already verified", "state": "CLOSED", "body": "", "labels": [{"name": "verified"}], "field": "03-A3"},
+ {"number": 38, "title": "Field says none", "state": "CLOSED", "body": "Test case: 09-D4", "labels": [], "field": "none"},
+ {"number": 39, "title": "Line says none, field empty", "state": "CLOSED", "body": "**Test case:** none\n\n### What happened\nIt froze.", "labels": [], "field": ""},
+ {"number": 43, "title": "Rows under the form's heading", "state": "CLOSED", "body": "### What happened\nIt froze at 01-A1.\n\n### Test case\n\n05-B1, 06-C2\n\n### Where\nThe map", "labels": []},
+ {"number": 44, "title": "Heading says none", "state": "CLOSED", "body": "### What happened\nIt froze.\n\n### Test case\n\nnone\n\n### Version\n2.1", "labels": []}
 ]
