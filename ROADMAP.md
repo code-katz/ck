@@ -115,7 +115,7 @@ ck reaches projects from two places. **Stable** is the `code-katz` marketplace o
 | 0.1.44 | 2026-11-16 | ck no longer reads or writes a separate release log: its rules, release steps and commands drop it ([code-katz/ck#100](https://github.com/code-katz/ck/pull/100)) | Tag `v0.1.44` |
 | 0.1.45 | 2026-11-19 | Robin's card loop, `/ck:cards`: re-run only the cards behind fixed bugs, and mark each one verified or re-open it ([code-katz/ck#113](https://github.com/code-katz/ck/pull/113)) | Tag `v0.1.45` |
 | 0.1.46 | 2026-11-19 | `/ck:cards verify` takes a group (issue numbers, epics, a file); a bug's row comes from its Test Case field first ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)) | Tag `v0.1.46`; **stable** and **ck-next** |
-| 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47` |
+| 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47`; **stable** and **ck-next** |
 | 0.1.48 | 2026-11-28 | `/ck:issue` files tasks, puts a Test case (rows or `none`) on every bug, leaves the check labels to `/ck:cards`, and with `templates` sets up a repository's issue forms and labels ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)) | Tag `v0.1.48`; **stable** and **ck-next** |
 
 ---
