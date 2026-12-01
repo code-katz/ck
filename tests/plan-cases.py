@@ -2443,6 +2443,106 @@ def _(t):
         t.bad("no note for two rows in the older form", res)
 
 
+# ---- lettered stages ------------------------------------------------------
+
+# A stage added between two others takes a letter: S7b sits after S7 and before S8. The rows stay
+# in the file's order, so S10c is written above S10b here, as a real plan wrote them.
+LETTERED = [
+    ("P1-S0", "nothing", "done"),
+    ("P1-S1", "S0", "done"),
+    ("P1-S2", "S1", "done"),
+    ("P1-S3", "S2", "done"),
+    ("P1-S4", "S3", "done"),
+    ("P1-S5", "S4", "done"),
+    ("P1-S6", "S5", "done"),
+    ("P1-S7", "S6", "done"),
+    ("P1-S7b", "S7, and the world bosses' pull request (#1157)", "not started; could start now"),
+    ("P1-S8", "S7b", "not started; follows S7b"),
+    ("P1-S9", "S8", "not started; follows S8"),
+    ("P1-S10", "S9", "not started; follows S9"),
+    ("P1-S10c", "S10", "not started; follows S10"),
+    ("P1-S10b", "S7b and S10c", "not started; follows S7b and S10c"),
+]
+
+
+def lettered_text(rows=LETTERED):
+    lines = ["# Staged plan: Letters", "", "Item: R1", "Date: 2026-12-01. Status: draft, not approved.", "",
+             "## What this covers", "", "Stages added between others.", "", "## Phases", "",
+             "### Phase 1. Letters", "", "Stages with letters.", "", HEADER, "|---|---|---|---|"]
+    lines += ["| %s | Job %s | Akira, build | %s |" % (stage, stage, state) for stage, _, state in rows]
+    lines += ["", "Ends when: every stage is done.", "", "## Stage by stage", ""]
+    for stage, follows, _ in rows:
+        lines += ["### %s. Do %s" % (stage, stage[3:]), "", "- Kind: build", "- Does: The job.",
+                  "- Files: `src/`", "- Reads: `README.md`", "- Follows: " + follows,
+                  "- Done when: it works.", "- Hands back: a draft pull request", ""]
+    lines += ["## Open points", "", "None.", ""]
+    return "\n".join(lines)
+
+
+@case("lettered stages: check, find, rows, ready, card and set read S7b, S10b and S10c")
+def _(t):
+    text = lettered_text()
+    t.at("check")
+    good(t, check(t, text), text)
+
+    t.at("find")
+    project = t.folder()
+    write_text(os.path.join(project, "docs", "plan", "letters.md"), text)
+    for typed in ("R1-P1-S10c", "P1-S10c", "r1-p1-s10C"):
+        found(t, t.run("find", typed, "--root", project), [("docs/plan/letters.md", "P1-S10c")], FIND_ID_FIELDS)
+
+    t.at("rows and ready")
+    path = t.plan(text)
+    res = t.run("rows", path)
+    exits(t, res, 0)
+    stages = [line.split("\t")[1] for line in res.lines()]
+    if stages != [stage for stage, _, _ in LETTERED]:
+        t.bad("rows should list the stages in the file's order, got %r" % stages, res)
+    res = t.run("ready", path)
+    exits(t, res, 0)
+    if [line.split("\t")[0] for line in res.lines()] != ["R1-P1-S7b"]:
+        t.bad("only R1-P1-S7b is ready", res)
+
+    t.at("card")
+    data, res = card(t, path, "R1-P1-S7b")
+    has(t, data, res, id="R1-P1-S7b", title="[R1-P1-S7b] [Akira %s] Do S7b" % point_of("build"),
+        model="build", effort="medium", ready=True, blocked_by=[])
+    data, res = card(t, path, "P1-S10b")
+    has(t, data, res, title="[R1-P1-S10b] [Akira %s] Do S10b" % point_of("build"),
+        ready=False, blocked_by=["P1-S7b", "P1-S10c"])
+
+    t.at("set")
+    res = t.run("set", path, "R1-P1-S7b", "done", "--pr", "5")
+    exits(t, res, 0)
+    prints(t, res, ["P1-S7b: done (5)", "P1-S8: not started; could start now",
+                    "P1-S10b: not started; follows S10c"])
+    res = t.run("set", path, "P1-S10c", "running")
+    exits(t, res, 0)
+    prints(t, res, ["P1-S10c: running in its session"])
+    exits(t, t.run("check", path, "--roster", t.roster()), 0)
+
+
+@case("lettered stages: check wants each letter's number, and counts only numbers for gaps")
+def _(t):
+    t.at("S7b with no S7")
+    rows = [row for row in LETTERED if row[0] != "P1-S7"]
+    rows = [(s, "S6" if s == "P1-S7b" else f, st) for s, f, st in rows]
+    text = lettered_text(rows)
+    reported(t, check(t, text), text, ("p1-s7b",))
+
+    t.at("a gap in the numbers")
+    rows = [row for row in LETTERED if row[0] != "P1-S9"]
+    rows = [(s, "S8" if s == "P1-S10" else f, "not started; follows S8" if s == "P1-S10" else st)
+            for s, f, st in rows]
+    text = lettered_text(rows)
+    reported(t, check(t, text), text, ("p1-s10",))
+
+    t.at("a Follows name that looks like a stage but is none")
+    rows = [(s, "S7x" if s == "P1-S8" else f, st) for s, f, st in LETTERED]
+    text = lettered_text(rows)
+    reported(t, check(t, text), text, ("s7x",))
+
+
 # ---- general rules --------------------------------------------------------
 
 def file_commands(path):
@@ -2852,7 +2952,7 @@ def _(t):
 @case("attack: set not-started refuses a row whose Follows cannot be worked from")
 def _(t):
     running = [THREE[0], ("P1-S1", "Second job", "Sasha, Sonnet", "running in its session"), THREE[2]]
-    for label, value in (("a stage that does not exist", "S9"), ("a name that is not a stage", "S0, the memo")):
+    for label, value in (("a stage that does not exist", "S9"), ("a name that starts like a stage but is none", "S0, P1-S")):
         t.at("Follows names %s" % label)
         text = mini(running, fields={"P1-S1": {"Follows": value}})
         path = t.plan(text)

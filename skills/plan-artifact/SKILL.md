@@ -55,7 +55,7 @@ One `### Phase <n>. <name>` heading per phase, numbered in order with no gap: th
 
 The columns:
 
-- **Stage** is `P<phase>-S<stage>`. Stages are numbered from 0 within their phase, in order, with no gaps. Once a plan is approved a stage keeps its id: a stage that is added or split off later takes the next free number, at the end of its phase's table, and its Follows says where it sits in the order of work. In an item plan a stage's full id puts the item first, `R1-P2-S0`; the table still shows `P2-S0`.
+- **Stage** is `P<phase>-S<stage>`, and may end in one lowercase letter, `P2-S7b`. Stages are numbered from 0 within their phase, in order, with no gaps; a letter never makes a gap, and a lettered stage needs its number's stage in the same table (`S7b` needs `S7`). Once a plan is approved a stage keeps its id: a stage that is added or split off later takes the next free number, or a letter after the stage it sits beside (`S7b`, after `S7` and before `S8`), at the end of its phase's table, and its Follows says where it sits in the order of work. In an item plan a stage's full id puts the item first, `R1-P2-S0`; the table still shows `P2-S0`.
 - **What** is the job in one plain phrase, with no file names.
 - **Who** is one owner: `<Persona>, <job>`, with a persona from the roster and one of five job words; or `You`, for a job that is the author's own (a decision, a seat to fill, a pick on a page); or `Open`, when nobody on the roster or the team document can own it yet. The job word, not the persona, sets the stage's model and effort, from its line in ck's `tiers.conf`:
   - `design`, Opus at high effort: a design or research call, long reasoning across many files, a hard bug.
@@ -94,7 +94,7 @@ One entry per row, in the table's order, and no entry without a row:
 - **Does** is two sentences at most.
 - **Files** is what the session may change, by folder or file, or `none`.
 - **Reads** is what it reads first, by path.
-- **Follows** is `nothing` or the stages that must be done first, written as in the State column. A stage follows only stages that come before it.
+- **Follows** is `nothing` or the stages that must be done first, written as in the State column. A stage follows only stages that come before it. A name in the list that does not start like a stage, such as `the world bosses' pull request (#1157)`, is a thing outside the plan: the plan tool reads past it and waits on the stages alone.
 - **Done when** is something that can be checked.
 - **Hands back** is `a draft pull request`, or `a report in the session` for a check, or `nothing` for a row that is the author's.
 - Two more lines are optional: `With: <Persona>`, a second persona who reads along, and `Serves: <the requirement or roadmap step>`.
@@ -110,7 +110,7 @@ Seats that are not filled and decisions the plan needs, each with the stage it h
 1. The four sections are present, in order, with these headings, and a `Page:` line, when there is one, holds one `claude.ai` link.
 2. Every phase has its sentences, a stage table with the four columns, and an `Ends when:` line.
 3. Every row has one owner, written as the contract says, and every persona named is on the roster.
-4. Stage ids are `P<phase>-S<stage>`, numbered from 0 within each phase with no gaps, and every row has exactly one entry under Stage by stage with the same id. No two plans of one item share a phase number.
+4. Stage ids are `P<phase>-S<stage>`, with an optional lowercase letter, numbered from 0 within each phase with no gaps in the numbers, each lettered stage beside its number's stage, and every row has exactly one entry under Stage by stage with the same id. No two plans of one item share a phase number.
 5. Every entry has Kind, Does, Files, Reads, Follows, Done when, and Hands back, and its Kind is from the list. A `You` row has Kind `yours`, and only a `You` row does.
 6. Every Follows names stages that exist and come earlier.
 7. Every State is one of the four forms, and a row that is not started names exactly the stages it follows that are not done.
