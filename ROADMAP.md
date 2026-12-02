@@ -1,6 +1,6 @@
 # ck: Product Roadmap
 
-> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-11-28.
+> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-12-01.
 
 ---
 
@@ -44,8 +44,9 @@
 - Robin's card loop, `/ck:cards` (0.1.45): when a bug is fixed, Robin re-tests just the steps that caught it and marks it verified or re-opens it. A bug a journey card catches starts with a `Test case:` line naming its rows (`09-D4`), as d20mob's bugs already do; the merge of its fix labels it `to verify`; `/ck:cards verify` lists those bugs and offers one card for a Robin session that re-runs only their cards, stops each at its last named row, and labels each bug `verified` or re-opens it with what Robin saw. Each run rebuilds the project's bug list page from GitHub, with its new pills. d20mob and hireling have both labels; in d20mob the list finds 15 bugs on 9 cards, all closed on 2026-11-19 ([code-katz/ck#109](https://github.com/code-katz/ck/pull/109) to [#113](https://github.com/code-katz/ck/pull/113)).
 - A verify for a group (0.1.46): `/ck:cards verify` takes issue numbers, epics (an epic stands for its sub-issues) or a file, mixed freely, and lists only that group's bugs, with every other issue in it shown as "no card". A bug's row is read from its Test Case issue field first, then its `Test case:` line, and `/ck:issue` fills in the field when the project has one. Asked for when the first real use, re-checking d20mob's epic 728, could not be narrowed to the epic; `verify 728` now lists 3 bugs on 3 cards and 8 with no card ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)).
 - Tasks and issue forms in `/ck:issue` (0.1.48): a report is a bug, a feature or a task, and a task uses the repository's task form or plain headings (What to do, Why, Done when) with the `(task) ` title. Every bug carries a Test case, its card rows or `none`, and `/ck:cards` reads `none` as no card and rows under a form's Test case box too. `/ck:issue` never sets `to verify` or `verified`. `/ck:issue templates` writes the bug, feature and task forms a repository lacks, adds a Test case box to its bug form, makes the two labels, and lists the issue types and field to add in GitHub's settings, all shown first and written only on `write`. Asked for when d20mob's #980 and #639, two tasks, were filed under the feature form; in d20mob it offers the task form and the bug form's Test case box, and nothing has been written there yet ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)).
-- Main is at 0.1.48. Each release is a branch from main, a pull request into main, a tag on main, and a GitHub release, in the steps `RELEASING.md` lists. The tests run on every pull request.
-- Two channels: stable (the `code-katz` marketplace) and ck-next (a local marketplace, used by d20mob, hireling and the ck folder), both on `v0.1.48` since 2026-11-28. On Will's Mac every ck-next and stable install record is on 0.1.48. A fresh session in ck, d20mob and hireling loads it from ck-next, and one in a folder without a project install loads it from stable. Rollback in a project is two commands.
+- Lettered stage ids in the plan tool (0.1.49): a stage can be added between two others without renumbering, as `P32-S7b`, after S7 and before S8. `plan.py` find, card, set, rows, ready, refresh, page and check read it, with or without the item in front; the no-gap rule counts only the numbers, and a lettered stage needs its number's stage. A Follows name that does not start like a stage, such as a pull request, is read past. Asked for when d20mob's plan `2026-11-29-new-play-in-measure.md` gained S7b, S10b, S10c and S13a and `/ck:start` could not open their cards; on that plan they are now found, listed and carded ([code-katz/ck#122](https://github.com/code-katz/ck/pull/122)).
+- Main is at 0.1.49. Each release is a branch from main, a pull request into main, a tag on main, and a GitHub release, in the steps `RELEASING.md` lists. The tests run on every pull request.
+- Two channels: stable (the `code-katz` marketplace) and ck-next (a local marketplace, used by d20mob, hireling and the ck folder), stable on `v0.1.48` since 2026-11-28 and ck-next on `v0.1.49` since 2026-12-01. On Will's Mac every ck-next install record is on 0.1.49. A fresh session in ck, d20mob and hireling loads it from ck-next, and one in a folder without a project install loads it from stable. Rollback in a project is two commands.
 
 **What's missing or fragile:**
 - The memory gate has not yet been tried in an interactive session.
@@ -116,7 +117,8 @@ ck reaches projects from two places. **Stable** is the `code-katz` marketplace o
 | 0.1.45 | 2026-11-19 | Robin's card loop, `/ck:cards`: re-run only the cards behind fixed bugs, and mark each one verified or re-open it ([code-katz/ck#113](https://github.com/code-katz/ck/pull/113)) | Tag `v0.1.45` |
 | 0.1.46 | 2026-11-19 | `/ck:cards verify` takes a group (issue numbers, epics, a file); a bug's row comes from its Test Case field first ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)) | Tag `v0.1.46`; **stable** and **ck-next** |
 | 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47`; **stable** and **ck-next** |
-| 0.1.48 | 2026-11-28 | `/ck:issue` files tasks, puts a Test case (rows or `none`) on every bug, leaves the check labels to `/ck:cards`, and with `templates` sets up a repository's issue forms and labels ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)) | Tag `v0.1.48`; **stable** and **ck-next** |
+| 0.1.48 | 2026-11-28 | `/ck:issue` files tasks, puts a Test case (rows or `none`) on every bug, leaves the check labels to `/ck:cards`, and with `templates` sets up a repository's issue forms and labels ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)) | Tag `v0.1.48`; **stable** |
+| 0.1.49 | 2026-12-01 | The plan tool reads lettered stage ids, such as `P32-S7b`, so a stage can be added between two others without renumbering ([code-katz/ck#122](https://github.com/code-katz/ck/pull/122)) | Tag `v0.1.49`; **ck-next** |
 
 ---
 
@@ -208,6 +210,24 @@ Later: the code-quality review command; template changes reach projects; the lea
 ---
 
 ## Revision History
+
+## [2026-12-01] 0.1.49 shipped: lettered stage ids in the plan tool
+
+**Change Type:** `update`
+**Triggered by:** `user`
+**Items Affected:** Current State Snapshot, Releases
+
+### What Changed
+0.1.49 is added to Releases ([code-katz/ck#122](https://github.com/code-katz/ck/pull/122)), on ck-next; stable stays on 0.1.48 until your word. The plan tool, the plan contract and check accept a stage id with one lowercase letter after its number, such as `P32-S7b`. The release check passed: a fresh session in ck, d20mob and hireling loads 0.1.49, and on d20mob's real plan `find R1-P32-S10c` finds its row and `rows` lists the four lettered stages. The two-channel line now reads stable on 0.1.48 and ck-next on 0.1.49.
+
+### Why
+d20mob's plan was amended with lettered stages, and `find`, `card` and `set` said "no stage" for them, so `/ck:start` could not open their cards.
+
+### Open Questions Resolved / Added
+- Resolved: "comes before" in a Follows still means higher in the file; you chose to move the d20mob plan's S11 and S12 rows below S10b rather than change the rule.
+- Added: none.
+
+---
 
 ## [2026-11-28] Stable on 0.1.48
 
