@@ -80,13 +80,15 @@ def off_team(path):
 # under fullmatch that takes time that grows with the square of a long line.
 D = '(?:0|[1-9][0-9]{0,5})'
 N = '(' + D + ')'
+L = '([a-z]?)'                                             # a letter after a stage number: S7b sits after S7
 HEADING_RE = re.compile(r'#{1,6}\s')
 PHASE_RE = re.compile('### Phase ' + N + r'\.\s+\S.*')
-ENTRY_RE = re.compile('### (P' + D + '-S' + D + r')\.')     # the title is the rest of the line
+ENTRY_RE = re.compile('### (P' + D + '-S' + D + r'[a-z]?)\.')     # the title is the rest of the line
 FIELD_RE = re.compile('- (' + '|'.join(LABELS) + '):(.*)')
-STAGE_RE = re.compile('P' + N + '-S' + N)                  # a Stage cell
-REF_RE = re.compile('(?:P' + N + '-)?S' + N)               # S1 or P1-S3, as the contract writes them
-ID_RE = re.compile('(?:(.+)-)?P' + N + '-S' + N, re.I)     # P2-S1 or A31-P2-S1, typed by a caller
+STAGE_RE = re.compile('P' + N + '-S' + N + L)              # a Stage cell
+REF_RE = re.compile('(?:P' + N + '-)?S' + N + L)           # S1, S7b or P1-S3, as the contract writes them
+ID_RE = re.compile('(?:(.+)-)?P' + N + '-S' + N + L, re.I)  # P2-S1, P2-S7b or A31-P2-S1, typed by a caller
+LIKE_REF_RE = re.compile('(?:P[0-9]|S[0-9])', re.I)        # a name that is meant as a stage, right or not
 SEP_RE = re.compile(r',\s*and\b|,|\band\b')               # between the names of a list
 WHO_RE = re.compile(r'([^,\s][^,]*), (?:([a-z]+)(?:, (%s) (%s))?|(%s))'
                     % ('|'.join(MODELS), '|'.join(EFFORTS), '|'.join(MODELS)))
@@ -245,7 +247,7 @@ class Row:
         # Where the State cell sits in its line, so that it alone can be rewritten.
         self.span = (bars[3] + 1, bars[4] if len(bars) > 4 else len(text)) if len(bars) > 3 else None
         m = STAGE_RE.fullmatch(self.stage)
-        self.key = (int(m.group(1)), int(m.group(2))) if m else None
+        self.key = (int(m.group(1)), int(m.group(2)), m.group(3)) if m else None
 
     @property
     def progress(self):
@@ -276,7 +278,7 @@ class Entry:
         self.repeats = []       # labels written a second time
         self.last = None        # the field a wrapped line would carry on
         m = STAGE_RE.fullmatch(stage)
-        self.key = (int(m.group(1)), int(m.group(2)))
+        self.key = (int(m.group(1)), int(m.group(2)), m.group(3))
 
 
 class Plan:
@@ -397,13 +399,13 @@ class Plan:
         m = ID_RE.fullmatch(text.strip())
         if not m or (m.group(1) is not None and m.group(1).upper() != (self.item or '').upper()):
             return None
-        return self.by_key.get((int(m.group(2)), int(m.group(3))))
+        return self.by_key.get((int(m.group(2)), int(m.group(3)), m.group(4).lower()))
 
     def follow_list(self, row):
         """What a row's entry says it follows, in the order written: one key per name, None for a
         name that is not a stage reference. None when there is no entry or no Follows to read."""
         value = row.entry.fields.get('Follows') if row.entry else None
-        return [key for _, key in follow_refs(value, row.key[0])] if value else None
+        return [key for _, key in follow_refs(value, row.key[0]) if key is not OUTSIDE] if value else None
 
     def follows(self, row):
         """The stages a row follows. None when that cannot be worked from: no entry, no Follows,
@@ -428,7 +430,7 @@ class Plan:
 
     def waits(self, row):
         """The stages a row still waits on, written as the contract writes them from that row."""
-        return join_list(['S%d' % s if p == row.key[0] else 'P%d-S%d' % (p, s) for p, s in self.pending(row)])
+        return join_list([('' if p == row.key[0] else 'P%d-' % p) + 'S%d%s' % (s, x) for p, s, x in self.pending(row)])
 
     def fresh_state(self, row):
         """The State a row that is not started should carry."""
@@ -506,15 +508,21 @@ def read_refs(text, phase):
     for token in SEP_RE.split(text):
         token = token.strip()
         m = REF_RE.fullmatch(token)
-        refs.append((token, (int(m.group(1)) if m.group(1) else phase, int(m.group(2))) if m else None))
+        refs.append((token, (int(m.group(1)) if m.group(1) else phase, int(m.group(2)), m.group(3)) if m else None))
     return refs
 
 
+OUTSIDE = 'outside'   # the key of a Follows name that is a thing outside the plan, such as a pull request
+
+
 def follow_refs(value, phase):
-    """What a Follows value names: nothing, or its references."""
+    """What a Follows value names: nothing, or its references. A name that does not start like a stage,
+    such as "the world bosses' pull request (#1157)", is a thing outside the plan: its key is OUTSIDE, and
+    nothing here waits on it."""
     if value == 'nothing':
         return []
-    return read_refs(value, phase)
+    return [(token, OUTSIDE if key is None and token and not LIKE_REF_RE.match(token) else key)
+            for token, key in read_refs(value, phase)]
 
 
 def join_list(names):
@@ -650,8 +658,9 @@ def check_rows(plan, roster, say):
     # 4. Stage ids.
     count = {}
     for phase in plan.phases:
-        gap = False
-        for i, row in enumerate(phase.rows):
+        gap, i = False, 0                                    # i: the number the next unlettered stage takes
+        numbers = {row.key[1] for row in phase.rows if row.key and not row.key[2]}
+        for row in phase.rows:
             if not row.sound:
                 say('%s: its row has %d cells, not the four a stage row has (a "|" inside a cell is written "\\|").'
                     % (tag(row), row.count))
@@ -663,10 +672,16 @@ def check_rows(plan, roster, say):
             count[row.key] = count.get(row.key, 0) + 1
             if row.key[0] != phase.num:
                 say('%s sits under %s: its phase number is not its phase\'s.' % (row.stage, phase.label))
+            if row.key[2]:                                   # a letter makes no gap, but needs its number
+                if row.key[1] not in numbers:
+                    say('%s: a lettered stage needs S%d in its phase\'s table, and there is none.'
+                        % (row.stage, row.key[1]))
+                continue
             if row.key[1] != i and not gap:
                 gap = True
                 say('%s: stage numbers must run from 0 with no gap, and %s sits where S%d should be.'
                     % (phase.label, row.stage, i))
+            i += 1
     for key in sorted(count):
         if count[key] > 1:
             say('%s appears %d times in the stage tables.' % (plan.shown(key), count[key]))
@@ -734,7 +749,7 @@ def check_entries(plan, say):
             say('%s: the Follows list "%s" is not finished: a comma or an "and" has no stage beside it.'
                 % (entry.stage, value))
         for token, key in refs:
-            if not token:
+            if not token or key is OUTSIDE:
                 continue
             if key not in plan.by_key:
                 say('%s: Follows names %s, a stage that does not exist.' % (entry.stage, token))
