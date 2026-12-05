@@ -99,6 +99,8 @@ ck is actively developed and ships new versions often. Every release is in the [
 
 4. Open your project's folder and type `/ck:next`.
 
+New to ck? Read the [tutorial](docs/tutorial.md).
+
 Type each command; don't paste it.
 
 ---
