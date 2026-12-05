@@ -84,7 +84,7 @@ The same path successful product teams follow, built in. Every step produces a p
 | **Product documents, checked before you see them** | A brief, product requirements, a roadmap and a build design, each written by the right specialist, checked, and handed to you as a page you comment on. | 0.1.6 |
 | **Idea, market and design** | Check an idea is worth building, research its market with a source behind every claim, set the brand, draw three versions of each screen to pick from, and have three team members argue a hard question on three Claude models. | 0.1.0 |
 
-ck is actively developed and ships new versions often. Every release is in the [release notes](RELEASES.md).
+ck is actively developed and ships new versions often. Every release is in the [roadmap](ROADMAP.md#releases).
 
 ## How to start
 
