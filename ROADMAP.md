@@ -1,6 +1,6 @@
 # ck: Product Roadmap
 
-> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-12-01.
+> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-12-05.
 
 ---
 
@@ -40,7 +40,8 @@
 - A worktree uses the project's team (0.1.41): a session in a worktree with no team file of its own reads the main checkout's, so a project that keeps `.claude/` out of git, as d20mob does, has one team everywhere ([#91](https://github.com/code-katz/ck/pull/91)).
 - A controller is not done while its sessions run (0.1.42): How we work 0.1.42 counts a session this one started, still working or waiting on a merge or your word, as something left, so "This session can be closed." waits for it ([#92](https://github.com/code-katz/ck/pull/92)).
 - An item plan of the release carries on after the release plan (0.1.43): `plan.py next`, which `/ck:plan` uses to number a new item plan's phases, now counts the release plan, `docs/build-plan.md`, for `R1`; in hireling it prints `R1 5` where it printed `R1 1` ([code-katz/ck#96](https://github.com/code-katz/ck/pull/96)).
-- A README that sells ck (2026-11-17, no version change): the front page speaks to Claude users with a product idea who are not developers. Four selling points lead (you are the CEO; direct technical team members; established product lifecycle workflows; better accuracy and lower costs), then a short section for each, what you can do today and what is coming, and how to start. A roadmap table with check marks, versions and dates closes the page, and the full command reference sits below. It shows ck as actively developed and cites only recorded numbers ([code-katz/ck#103](https://github.com/code-katz/ck/pull/103), [#104](https://github.com/code-katz/ck/pull/104)).
+- A README that sells ck (2026-11-17, renewed 2026-12-05, no version change): the front page speaks to Claude users with a product idea who are not developers. It opens with the `/ck: code-katz` banner, the headline "Prompt smarter. Your team does the rest.", five example commands with the persona behind each, and the four selling points as one picture. "What ck does today" lists seven features by the version that last added to them, with no coming or later work, and the full command reference sits below ([code-katz/ck#103](https://github.com/code-katz/ck/pull/103), [#104](https://github.com/code-katz/ck/pull/104), [#124](https://github.com/code-katz/ck/pull/124)).
+- Release notes (2026-12-05, no version change): `RELEASES.md` lists every release, newest first, each linked to an entry with a short name, what it gives you, why where the records say, and its pull request and tag. The release table moved there from this roadmap, and How we work's records and checks rules name it ([code-katz/ck#125](https://github.com/code-katz/ck/pull/125)).
 - Robin's card loop, `/ck:cards` (0.1.45): when a bug is fixed, Robin re-tests just the steps that caught it and marks it verified or re-opens it. A bug a journey card catches starts with a `Test case:` line naming its rows (`09-D4`), as d20mob's bugs already do; the merge of its fix labels it `to verify`; `/ck:cards verify` lists those bugs and offers one card for a Robin session that re-runs only their cards, stops each at its last named row, and labels each bug `verified` or re-opens it with what Robin saw. Each run rebuilds the project's bug list page from GitHub, with its new pills. d20mob and hireling have both labels; in d20mob the list finds 15 bugs on 9 cards, all closed on 2026-11-19 ([code-katz/ck#109](https://github.com/code-katz/ck/pull/109) to [#113](https://github.com/code-katz/ck/pull/113)).
 - A verify for a group (0.1.46): `/ck:cards verify` takes issue numbers, epics (an epic stands for its sub-issues) or a file, mixed freely, and lists only that group's bugs, with every other issue in it shown as "no card". A bug's row is read from its Test Case issue field first, then its `Test case:` line, and `/ck:issue` fills in the field when the project has one. Asked for when the first real use, re-checking d20mob's epic 728, could not be narrowed to the epic; `verify 728` now lists 3 bugs on 3 cards and 8 with no card ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)).
 - Tasks and issue forms in `/ck:issue` (0.1.48): a report is a bug, a feature or a task, and a task uses the repository's task form or plain headings (What to do, Why, Done when) with the `(task) ` title. Every bug carries a Test case, its card rows or `none`, and `/ck:cards` reads `none` as no card and rows under a form's Test case box too. `/ck:issue` never sets `to verify` or `verified`. `/ck:issue templates` writes the bug, feature and task forms a repository lacks, adds a Test case box to its bug form, makes the two labels, and lists the issue types and field to add in GitHub's settings, all shown first and written only on `write`. Asked for when d20mob's #980 and #639, two tasks, were filed under the feature form; in d20mob it offers the task form and the bug form's Test case box, and nothing has been written there yet ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)).
@@ -158,6 +159,24 @@ Later: the code-quality review command; template changes reach projects; the lea
 ---
 
 ## Revision History
+
+## [2026-12-05] A new README, and release notes in RELEASES.md
+
+**Change Type:** `complete`
+**Triggered by:** `user`
+**Items Affected:** What works well; Releases
+
+### What Changed
+The README is renewed ([code-katz/ck#124](https://github.com/code-katz/ck/pull/124)): the `/ck: code-katz` banner, the headline "Prompt smarter. Your team does the rest.", a picture of five example commands with the persona behind each, the four selling points and the section headings as pictures with no emojis, and "What ck does today", seven features each with the version that last added to it. The roadmap table of coming work is gone. Release notes come next ([#125](https://github.com/code-katz/ck/pull/125)): `RELEASES.md` lists every release from 0.1.49 to 0.1.0, newest first, each linked to a fuller entry written from its pull request and these records. The release table moved there from this roadmap, which keeps a one-line pointer, and the records and checks rules in `CLAUDE.md` name `RELEASES.md`. No version change: only documents and records changed.
+
+### Why
+You wanted the front page to say what ck unlocks for its users rather than list every release, with every small release kept in a release notes file whose list links to each entry.
+
+### Open Questions Resolved / Added
+- Resolved: where the release table lives -> `RELEASES.md` beside the README, with both How we work rules naming it.
+- Added: none.
+
+---
 
 ## [2026-12-01] 0.1.49 shipped: lettered stage ids in the plan tool
 
