@@ -66,59 +66,7 @@
 
 ## Releases
 
-ck reaches projects from two places. **Stable** is the `code-katz` marketplace on GitHub: a project that installs ck the normal way gets the version it points to, and it moves only after a release is tried. **ck-next** is a test marketplace on Will's Mac (`~/development/ck-next`): d20mob, hireling and the ck folder use it, so they get each release first. Each points to one version at a time.
-
-| Version | Date | What it added | Served by |
-|---|---|---|---|
-| 0.1.1 | 2026-10-03 | The review loop proposes a change before it makes one | From `main` |
-| 0.1.2 | 2026-10-03 | A direct `/ck:brief` reads the opportunity and market research | From `main` |
-| 0.1.3 | 2026-10-04 | `/ck:brief` owns its run and its review | From `main` |
-| 0.1.4 | 2026-10-05 | Length rules first; validators count; the rewrite may not grow | From `main` |
-| 0.1.5 | 2026-10-05 | The PRD panel is opt-in (`--panel`) | From `main` |
-| 0.1.6 | 2026-10-05 | Team, roadmap and market research become skills | From `main` |
-| 0.1.7 | 2026-10-07 | A stopped run restarts at a named stage; workflow tests with stub agents | From `main` |
-| 0.1.8 | 2026-10-07 | Fixes to the resume check | From `main` |
-| 0.1.9 | 2026-10-07 | `/ck:next` shows the whole pipeline as a table | From `main` |
-| 0.1.10 | 2026-10-12 | `/ck:do`, `/ck:plan`, `/ck:start` | Tag `v0.1.10` |
-| 0.1.11 | 2026-10-19 | The question rule at session start | Tag `v0.1.11`; reverted in 0.1.12, not coming back |
-| 0.1.12 | 2026-10-26 | `/ck:claude-md` | Tag `v0.1.12` |
-| 0.1.13 | 2026-10-26 | The memory gate | Tag `v0.1.13` |
-| 0.1.14 | 2026-10-26 | Questions in the message, never in the app's box | Tag `v0.1.14` |
-| 0.1.15 | 2026-10-26 | Current models: Opus 5.5, Sonnet 5.5, Haiku 5.5 | Tag `v0.1.15` |
-| 0.1.16 | 2026-10-27 | A shorter `/ck:start`; a bar in a code span stays in its table cell | Tag `v0.1.16` |
-| 0.1.17 | 2026-10-27 | `/ck:start` puts up chips again | Tag `v0.1.17` |
-| 0.1.18 | 2026-10-27 | A shorter `/ck:do` with no cost guess; its git steps in `scripts/do.sh` | Tag `v0.1.18` |
-| 0.1.19 | 2026-10-28 | `/ck:cost`: a session's tokens and dollars by lane and kind, a cost line once there is a pull request, the table posted at merge | Tag `v0.1.19` |
-| 0.1.20 | 2026-10-30 | A team per project: `.claude/ck-team.conf`, `/ck:team show`, `invite` and `drop`, a session paragraph naming the team, and casting only from it | Tag `v0.1.20` |
-| 0.1.21 | 2026-10-30 | Short listings and a lighter memory gate (lean review R1 and R3) | Tag `v0.1.21` |
-| 0.1.22 | none | Held for lanes, which did not ship | Not released |
-| 0.1.23 | 2026-11-03 | A pull request's own cost, on the right pull request, with one line in the session | Tag `v0.1.23` |
-| 0.1.24 | 2026-11-03 | Lane endings: no pipeline table or next command in a lane; How we work 0.1.24 | Tag `v0.1.24` |
-| 0.1.25 | 2026-11-04 | The stage's model: a stage session on the wrong model stops and waits, whoever wrote its brief; How we work 0.1.25 | Tag `v0.1.25` |
-| 0.1.26 | 2026-11-05 | The drawing's link: every message that shows or changes a drawing gives the page's link with the picture; How we work 0.1.26 | Tag `v0.1.26` |
-| 0.1.27 | 2026-11-05 | The model and effort follow the job: five job words in Who, each a model and an effort in `tiers.conf`, pins for any other point, chips with both, cost by model and effort; How we work 0.1.27 | Tag `v0.1.27` |
-| 0.1.28 | 2026-11-06 | Two endings: every message ends with what is left in the session or "This session can be closed.", never "nothing is needed"; How we work 0.1.28 | Tag `v0.1.28` |
-| 0.1.29 | 2026-11-07 | Every page names its project: review pages, galleries and `/ck:do` mockups carry the project's name in their title and banner line, from the git repository's main checkout; `--project` overrides it | Tag `v0.1.29` |
-| 0.1.30 | 2026-11-09 | The model back in the title, and phases that carry on: stage titles name the model and effort, stages open only through `/ck:start`, and a release's phases carry on from plan to plan (`plan.py next`); How we work 0.1.30 | Tag `v0.1.30` |
-| 0.1.31 | 2026-11-09 | One link for every page: every page a session shows you is published and given as a `claude.ai` link, or opened in Chrome by the session when it cannot be; never a `file:///` link or an address to paste; How we work 0.1.31 | Tag `v0.1.31` |
-| 0.1.32 | 2026-11-09 | Fable 5.2: the six judgment seats and Fable pins move from Fable 5.1 to the cheaper Fable 5.2 | Tag `v0.1.32` |
-| 0.1.33 | 2026-11-13 | The install a session loads: `installs.py set` puts every install record on one version, a session-start check names a stale load, and chip names never fall back to the job word | Tag `v0.1.33` |
-| 0.1.34 | 2026-11-13 | Model names may be written down: How we work 0.1.34 drops the rule against them | Tag `v0.1.34` |
-| 0.1.35 | 2026-11-13 | Iris welcomes AI art and credits the model in `assets/MANIFEST.md` | Tag `v0.1.35` |
-| 0.1.36 | 2026-11-13 | The release check: `installs.py verify` and `RELEASING.md` | Tag `v0.1.36` |
-| 0.1.37 | 2026-11-14 | `/ck:issue` files a tester's report into a GitHub issue list, drafted first and filed on your word | Tag `v0.1.37` |
-| 0.1.38 | 2026-11-14 | Checks that cost: How we work 0.1.38's CI rule, and Alex's cost line | Tag `v0.1.38` |
-| 0.1.39 | 2026-11-14 | The ck-only fixes from the regression review: endings for lanes and cards, Chrome for an unpublished review page, a guard on How we work's wording | Tag `v0.1.39` |
-| 0.1.40 | 2026-11-14 | The plan's page stays current: `/ck:start` republishes it on every State change | Tag `v0.1.40` |
-| 0.1.41 | 2026-11-14 | A worktree uses the main checkout's team file | Tag `v0.1.41` |
-| 0.1.42 | 2026-11-15 | How we work 0.1.42: a session that started others is not done while they run | Tag `v0.1.42` |
-| 0.1.43 | 2026-11-15 | An item plan of the release carries on after the release plan, `docs/build-plan.md` | Tag `v0.1.43`; **stable** and **ck-next** |
-| 0.1.44 | 2026-11-16 | ck no longer reads or writes a separate release log: its rules, release steps and commands drop it ([code-katz/ck#100](https://github.com/code-katz/ck/pull/100)) | Tag `v0.1.44` |
-| 0.1.45 | 2026-11-19 | Robin's card loop, `/ck:cards`: re-run only the cards behind fixed bugs, and mark each one verified or re-open it ([code-katz/ck#113](https://github.com/code-katz/ck/pull/113)) | Tag `v0.1.45` |
-| 0.1.46 | 2026-11-19 | `/ck:cards verify` takes a group (issue numbers, epics, a file); a bug's row comes from its Test Case field first ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)) | Tag `v0.1.46`; **stable** and **ck-next** |
-| 0.1.47 | 2026-11-25 | Sable, a miniature painting advisor, joins the roster, with `/ck:sable` and a `ck:sable` subagent ([code-katz/ck#117](https://github.com/code-katz/ck/pull/117)) | Tag `v0.1.47`; **stable** and **ck-next** |
-| 0.1.48 | 2026-11-28 | `/ck:issue` files tasks, puts a Test case (rows or `none`) on every bug, leaves the check labels to `/ck:cards`, and with `templates` sets up a repository's issue forms and labels ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)) | Tag `v0.1.48`; **stable** |
-| 0.1.49 | 2026-12-01 | The plan tool reads lettered stage ids, such as `P32-S7b`, so a stage can be added between two others without renumbering ([code-katz/ck#122](https://github.com/code-katz/ck/pull/122)) | Tag `v0.1.49`; **ck-next** |
+Every release, with its date, pull request and tag, is in [RELEASES.md](RELEASES.md).
 
 ---
 
