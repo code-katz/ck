@@ -62,6 +62,19 @@ Claude Code can save notes to a memory that later sessions read. A wrong or outd
 
 Nothing is saved until you choose. The gate is not a command; it runs on its own.
 
+**How Claude uses each one.**
+
+- **Memory** is a folder of short notes on your own computer, one note per fact, with an index file, `MEMORY.md`, that lists them in a line each. Every new session reads the index, and opens a note only when its subject comes up. Memory belongs to you on this computer: it is not part of the project, and nobody else working on the project sees it.
+- **`CLAUDE.md`** is a file in the project itself. Every session reads all of it before it does anything, so it works as the project's standing rules. Because it is part of the project, a change to it goes through a draft pull request like any other change, and everyone working on the project gets it.
+
+**Which to pick.**
+
+- Pick **Save to memory** for a fact a session looks up when it needs it: where a tool lives, a trap on this computer, a preference that is only yours.
+- Pick **Add to CLAUDE.md** for a rule every session must know from the start: how work is reviewed, what needs your word, how things are named. If you would be annoyed to find a session did not know it, it belongs here.
+- Pick **Don't save** when it is already written down somewhere (the gate names where), or when it only mattered for today's work.
+
+If the new note says the opposite of something already saved, the gate shows you both, and you decide which one stands.
+
 ### Sessions and chips
 
 A session is one conversation with Claude Code, shown as a row in the app's sidebar. During the build, each piece of work runs in a session of its own, so one job never gets tangled with another.
