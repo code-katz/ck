@@ -1,4 +1,16 @@
+<p align="center">
+  <img src="docs/images/ck-banner.png" alt="/ck: code-katz. Your whole product team and workflow, in Claude" width="100%">
+</p>
+
 # Code Katz "ck" Plugin
+
+```
+/ck:brief Dog groomer booking app   (River, the product manager, writes the brief)
+/ck:architecture                    (Akira, the lead developer, designs how it is built)
+/ck:design booking screen           (Kai, the designer, draws three versions to pick from)
+/ck:plan                            (Quinn, the project manager, plans the build)
+/ck:do Build the booking screen     (Sasha, the frontend developer, builds it)
+```
 
 ### Stop prompting. Start leading. A complete product team, inside Claude.
 
@@ -52,13 +64,19 @@ The same path successful product teams follow, built in. Every step produces a p
 
 ---
 
-## What you can do today, and what is coming
+## What ck does today
 
-- **Ready now:** take a product from idea to research, requirements, roadmap, architecture, brand and chosen design; plan and build it in steps; knock out small tasks on a quick path; see exactly what your work costs; file tester reports straight into GitHub; have Robin re-test every fixed bug and re-open the ones that are not fixed.
-- **Coming next:** release a new version in one step, and a full code-quality review.
-- **On the horizon:** launch and go-to-market, and fixing bugs after launch.
+| Feature | What it does for you | Version |
+|---|---|---|
+| **Testing and bug tracking** | Robin walks every journey through your product and proves it works. Testers' reports become proper GitHub bugs, features or tasks. When a bug is fixed, Robin re-tests it and re-opens it if it is not. | 0.1.48 |
+| **The right model for every job, at a known cost** | Each job runs on the Claude model and effort it needs, so you pay for the strongest model only where it counts, and you can see what any session or change cost in dollars. The busiest commands read 60% to 80% fewer words. | 0.1.27 |
+| **Your team and its rules, per project** | Choose who is on each project's team, set how they work from a proven template, and nothing is remembered between sessions without your OK. | 0.1.20 |
+| **A staged build, run by its owners** | The build is laid out as steps, each with one owner, and you start each one with a click. Small tasks take a quick path with no paperwork. | 0.1.10 |
+| **A guided path from idea to build** | ck shows the whole path, where your product stands on it, and the one thing to do next. | 0.1.9 |
+| **Product documents, checked before you see them** | A brief, product requirements, a roadmap and a build design, each written by the right specialist, checked, and handed to you as a page you comment on. | 0.1.6 |
+| **Idea, market and design** | Check an idea is worth building, research its market with a source behind every claim, set the brand, draw three versions of each screen to pick from, and have three team members argue a hard question on three Claude models. | 0.1.0 |
 
-ck is actively developed and ships new versions often. See the [roadmap](ROADMAP.md) for every release.
+ck is actively developed and ships new versions often. Every release is in the [release notes](RELEASES.md).
 
 ## How to start
 
@@ -186,36 +204,6 @@ hooks/hooks.json             usage log on SubagentStart; old-tool check and the 
 scripts/                     generate.sh, render-review.py, render-gallery.py, usage-log.sh, check-prereqs.sh, plan.py, claude-md.py, memory-gate.py
 tests/                       run.sh, workflows.mjs (the workflow scripts run with stub agents), two fixture projects, the gallery fixtures, and the drill logs
 ```
-
-## Roadmap at a glance
-
-✅ works today · 🔜 coming next · 🔭 on the horizon
-
-| | What | Team members | Version | Date |
-|---|---|---|---|---|
-| ✅ | Argue a hard question on three Claude models | River, Toni, Kai | 0.1.0 | 2026-09-09 |
-| ✅ | Check whether an idea is worth building, with market research | River, Toni | 0.1.0 | 2026-10-01 |
-| ✅ | Set the brand and draw the screens, then pick one | Toni, Iris, Kai | 0.1.0 | 2026-10-01 |
-| ✅ | A checklist for every journey through the product | Robin | 0.1.0 | 2026-10-01 |
-| ✅ | Write the brief | River, Toni | 0.1.3 | 2026-10-04 |
-| ✅ | Write the product requirements and the roadmap | River, Quinn | 0.1.6 | 2026-10-05 |
-| ✅ | Plan how the product will be built, with a security challenge on request | Akira, Morgan | 0.1.6 | 2026-10-05 |
-| ✅ | Show the whole path and the next step | | 0.1.9 | 2026-10-07 |
-| ✅ | Plan the build in steps and run each step with its owner | Quinn | 0.1.10 | 2026-10-12 |
-| ✅ | A quick path for small tasks | Any | 0.1.10 | 2026-10-12 |
-| ✅ | Read less on the busiest commands | | 0.1.16 to 0.1.21 | 2026-10-27 to 2026-10-30 |
-| ✅ | See what a session or a change cost | | 0.1.19 | 2026-10-28 |
-| ✅ | The right Claude model and effort for each job | | 0.1.27 | 2026-11-05 |
-| ✅ | File a tester's report as a GitHub issue | | 0.1.37 | 2026-11-14 |
-| ✅ | Re-test fixed bugs and re-open the ones that are not fixed | Robin | 0.1.45 | 2026-11-19 |
-| 🔜 | Release a new version in one step | Alex | | |
-| 🔜 | Review a project's code quality | | | |
-| 🔜 | Read even less on every command | | | |
-| 🔜 | Rule changes in ck reach your projects on their own | | | |
-| 🔭 | Launch and go to market | Toni | | |
-| 🔭 | Fix bugs after launch | | | |
-
-The full plan, with every release, is in the [roadmap](ROADMAP.md).
 
 ## License
 
