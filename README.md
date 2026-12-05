@@ -4,13 +4,9 @@
 
 # Code Katz "ck" Plugin
 
-```
-/ck:brief Dog groomer booking app   (River, the product manager, writes the brief)
-/ck:architecture                    (Akira, the lead developer, designs how it is built)
-/ck:design booking screen           (Kai, the designer, draws three versions to pick from)
-/ck:plan                            (Quinn, the project manager, plans the build)
-/ck:do Build the booking screen     (Sasha, the frontend developer, builds it)
-```
+<p align="center">
+  <img src="docs/images/ck-prompts.png" alt="/ck:brief Dog groomer booking app (River, the product manager, writes the brief). /ck:architecture (Akira, the lead developer, designs how it is built). /ck:design booking screen (Kai, the designer, draws three versions to pick from). /ck:plan (Quinn, the project manager, plans the build). /ck:do Build the booking screen (Sasha, the frontend developer, builds it)." width="100%">
+</p>
 
 ### Stop prompting. Start leading. A complete product team, inside Claude.
 
