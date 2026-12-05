@@ -29,9 +29,9 @@ Claude Code is Claude working inside a folder on your computer: it can read and 
 You can work with a persona in two ways.
 
 - **Switch to one.** Type `/ck:river` and the session you are in becomes River for the rest of the session. River then speaks to you directly, on the Claude model your session already uses.
-- **Hand one a task.** Claude can pass a single task to `ck:river` (no slash), which runs in the background as a subagent: a helper that does one job and reports back. A subagent runs on its own model tier, so River's judgment work goes to the strongest model, and everyday building goes to a less expensive one.
+- **Hand one a task.** Claude can pass a single task to `ck:river` (no slash), which runs in the background as a helper that does one job and reports back. A helper runs on the Claude model set for that persona, so River's big decisions go to the strongest model, and everyday building goes to a less expensive one.
 
-You rarely need to do either by hand. The commands below cast the right personas for each step.
+You rarely need to do either by hand. The commands below bring in the right personas for each step.
 
 ### Commands run only when you type them
 
@@ -57,19 +57,19 @@ Claude then proposes one change per comment, numbered. You answer each by number
 Claude Code can save notes to a memory that later sessions read. A wrong or outdated memory can quietly steer every session after it, so ck puts a gate in front of it. Before any session saves a memory, it shows you the text, says whether it belongs in memory or in the project's `CLAUDE.md` (the project's written rules) and why, and lists anything already saved that says the same or the opposite. You pick:
 
 1. **Save to memory**
-2. **Add to CLAUDE.md** (written on a branch with a draft pull request, explained in Part 3)
+2. **Add to CLAUDE.md** (the change waits for your OK before it joins the project; Part 3 explains how)
 3. **Don't save**
 
 Nothing is saved until you choose. The gate is not a command; it runs on its own.
 
 **How Claude uses each one.**
 
-- **Memory** is a folder of short notes on your own computer, one note per fact, with an index file, `MEMORY.md`, that lists them in a line each. Every new session reads the index, and opens a note only when its subject comes up. Memory belongs to you on this computer: it is not part of the project, and nobody else working on the project sees it.
-- **`CLAUDE.md`** is a file in the project itself. Every session reads all of it before it does anything, so it works as the project's standing rules. Because it is part of the project, a change to it goes through a draft pull request like any other change, and everyone working on the project gets it.
+- **Memory** is a folder of short notes on your own computer, one note per fact, with an index file, `MEMORY.md`, that lists them in a line each. Every new session reads the index, and opens a note only when its subject comes up. Memory belongs to you, on this computer only: it is not part of the project, and nobody else working on the project sees it.
+- **`CLAUDE.md`** is a file in the project itself. Every session reads all of it before it does anything, so it works as the project's standing rules. Because it is part of the project, a change to it waits for your OK like any other change, and everyone working on the project gets it.
 
 **Which to pick.**
 
-- Pick **Save to memory** for a fact a session looks up when it needs it: where a tool lives, a trap on this computer, a preference that is only yours.
+- Pick **Save to memory** for a fact a session only needs now and then: where a program is installed on this computer, a mistake an earlier session made that the next one should avoid, or a preference that is only yours.
 - Pick **Add to CLAUDE.md** for a rule every session must know from the start: how work is reviewed, what needs your word, how things are named. If you would be annoyed to find a session did not know it, it belongs here.
 - Pick **Don't save** when it is already written down somewhere (the gate names where), or when it only mattered for today's work.
 
@@ -85,7 +85,7 @@ ck never opens a session by itself. When a command has work for a new session, i
 
 ### Each stage on its own model and effort
 
-Each job runs on the Claude model and the effort it needs. The effort is how hard the model thinks before it answers: higher effort is slower and costs more. A design job gets the strongest setting; a small edit gets a cheaper one. The session's title shows both at a glance: in `[R1-P2-S1] [Akira Opus high] Build the booking calendar`, Akira does the job, on Claude Opus, at high effort.
+Each job runs on the Claude model and the effort it needs. The effort is how hard the model thinks before it answers: higher effort is slower and costs more. Designing something new gets the strongest setting; a small edit gets a cheaper one. The session's title shows both at a glance: in `[R1-P2-S1] [Akira Opus high] Build the booking calendar`, Akira does the job, on Claude Opus, at high effort.
 
 Every session checks its own model and effort before it does any work. If they are not the ones its stage is planned for, it stops and says:
 
@@ -130,9 +130,9 @@ Most steps run in the background for a few minutes. You can keep working; Claude
 /ck:opportunity A booking app for a small dog-grooming shop: owners book a groomer and a time on their phone, and the shop sees the day on one screen.
 ```
 
-River frames the idea. Then Toni (the market), Akira (how hard it is to build) and a specialist for the product's field each write a section with a source behind every claim, and River puts them together. You get `docs/opportunity.md`: what the product is, who it is for, what the market looks like, and whether it is worth doing.
+River sets out the idea. Then Toni (the market), Akira (how hard it is to build) and a specialist in the product's field each write a section with a source behind every claim, and River puts them together. You get `docs/opportunity.md`: what the product is, who it is for, what the market looks like, and whether it is worth doing.
 
-The review page asks one question at the top: "Imagine this was built and nobody wanted it. What did we get wrong?" Your answer is folded into the risks.
+The review page asks one question at the top: "Imagine this was built and nobody wanted it. What did we get wrong?" Your answer is added to the list of risks.
 
 **Skip it when** you already know the idea is worth doing. Go straight to `/ck:brief` with the idea in a sentence.
 
@@ -144,7 +144,7 @@ The review page asks one question at the top: "Imagine this was built and nobody
 /ck:market-research how grooming shops take bookings today
 ```
 
-Toni plans the questions, researchers answer them from the web at the same time, a cross-check marks anything without a source or that contradicts itself, and Toni writes `docs/market-research.md`. The words after the command are an optional focus. The review asks: "Which finding here would change what you build, and which do you not believe?"
+Toni plans the questions, several researchers answer them from the web at the same time, a final check marks anything without a source or that contradicts itself, and Toni writes `docs/market-research.md`. The words after the command are an optional focus. The review asks: "Which finding here would change what you build, and which do you not believe?"
 
 **Skip it when** the opportunity analysis already tells you enough. `/ck:next` marks it as skipped once a later step is done.
 
@@ -156,7 +156,7 @@ Toni plans the questions, researchers answer them from the web at the same time,
 /ck:brief
 ```
 
-With an opportunity analysis in place, you type nothing after the command; the brief starts from it. Toni first looks at comparable products, then River writes `docs/brief.md`: the problem, the one main user, the number that should move if Trimtail works, and a smaller first version.
+With an opportunity analysis in place, you type nothing after the command; the brief starts from it. Toni first looks at similar products already on the market, then River writes `docs/brief.md`: the problem, the one main user, the number that should move if Trimtail works, and a smaller first version.
 
 The review asks: "Is the smaller first version under Scope the one to build, or does the idea need its full shape?" For Trimtail, the smaller version might be bookings only, with no payments.
 
@@ -168,9 +168,9 @@ The review asks: "Is the smaller first version under Scope the one to build, or 
 /ck:team
 ```
 
-River nominates a cast from ck's roster, each nominee confirms its seat or declines, and River writes `docs/TEAM.md`: who is on Trimtail, who owns which document, and which seat is missing. The review asks: "Is anyone on this cast who should not be, and is any seat missing that the product cannot do without?"
+River picks specialists from ck's full list, each one accepts or turns down the job, and River writes `docs/TEAM.md`: who is on Trimtail, who owns which document, and which kind of specialist is still missing. The review asks: "Is anyone on this cast who should not be, and is any seat missing that the product cannot do without?"
 
-Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, Alex and Morgan), kept in `.claude/ck-team.conf`, and ck suggests and casts only these. To see or change it without the full document:
+Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, Alex and Morgan), kept in a small settings file, `.claude/ck-team.conf`, and ck suggests and uses only these. To see or change it without the full document:
 
 - `/ck:team show` lists the team.
 - `/ck:team invite <persona> [why]` adds one, such as `/ck:team invite toni marketing copy`.
@@ -184,7 +184,7 @@ Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, A
 /ck:prd
 ```
 
-PRD stands for product requirements document: everything Trimtail must do, written so each part can be built and checked. River drafts `docs/PRD.md` from the brief, a checker validates it, and River adds a premortem. The review asks the premortem question: "Imagine this shipped on time and did not move the number. What went wrong?"
+PRD stands for product requirements document: everything Trimtail must do, written so each part can be built and checked. River drafts `docs/PRD.md` from the brief, an automatic check makes sure nothing required is missing, and River adds a premortem: a short exercise that imagines the product has failed and asks why, before anything is built. The review asks: "Imagine this shipped on time and did not move the number. What went wrong?"
 
 Add `--panel` (`/ck:prd --panel`) to have three specialists on three different Claude models challenge the draft before River rewrites it. It adds about half the cost of the run.
 
@@ -196,7 +196,7 @@ Add `--panel` (`/ck:prd --panel`) to have three specialists on three different C
 /ck:roadmap
 ```
 
-River sorts the PRD's requirements into three tiers, each with a sign that it worked, and Quinn puts them in the order to build and writes `ROADMAP.md`. Running it again later updates the roadmap and adds a dated entry saying what changed.
+River sorts the PRD's requirements into three groups, from must-have to later, each with a sign that it worked, and Quinn puts them in the order to build and writes `ROADMAP.md`. Running it again later updates the roadmap and adds a dated entry saying what changed.
 
 ### 7. Architecture: how it will be built
 
@@ -206,7 +206,7 @@ River sorts the PRD's requirements into three tiers, each with a sign that it wo
 /ck:architecture
 ```
 
-Akira recommends how to build Trimtail, from the PRD and the roadmap, with the alternatives turned down and a premortem, in `docs/ARCHITECTURE.md`. With `--panel`, Morgan, Alex and Jordan challenge the draft first on three models.
+Akira recommends how to build Trimtail, from the PRD and the roadmap, with the other options it turned down and a premortem, in `docs/ARCHITECTURE.md`. With `--panel`, Morgan, Alex and Jordan challenge the draft first on three models.
 
 You do not have to understand every technical choice. Comment where something is unclear, and ask what a choice means for cost, speed or what you can change later.
 
@@ -220,9 +220,9 @@ You do not have to understand every technical choice. Comment where something is
 
 Three rounds:
 
-1. Toni writes the positioning, Iris designs four to six brand directions, and Kai shows a Trimtail screen in each. You pick two or three on a gallery page: "Which two or three directions should go forward, and what should change in them?"
+1. Toni writes how Trimtail should stand out from others like it, Iris designs four to six possible looks for the brand, and Kai shows a Trimtail screen in each. You pick two or three on a gallery page: "Which two or three directions should go forward, and what should change in them?"
 2. Your picks are worked up in full in a second gallery: "Which one is the brand, and what are the final changes?"
-3. Iris and Kai write `docs/brand-guide.md`, a record of the chosen direction in `docs/decisions/`, and the finished assets under `brand/final/`.
+3. Iris and Kai write `docs/brand-guide.md`, a record of the chosen direction in `docs/decisions/`, and the finished logo, colors and other files under `brand/final/`.
 
 **Skip it when** a plain look is fine for now. The designs use the brand when there is one.
 
@@ -234,7 +234,7 @@ Three rounds:
 /ck:design booking screen
 ```
 
-Type the feature's name, or its requirement number in the PRD, after the command. River pulls that feature's requirements, and Kai draws three labeled versions of its screens, each with its empty, loading and error states. You pick on a gallery page: "Which variant, and what should change in it?" Kai then finishes the one you chose in full and writes `docs/design/<feature>/spec.md`, and Robin adds the checks that prove it works.
+Type the feature's name, or its requirement number in the PRD, after the command. River pulls that feature's requirements, and Kai draws three labeled versions of its screens, each showing how it looks with nothing in it yet, while it loads, and when something goes wrong. You pick on a gallery page (a variant is one of the versions): "Which variant, and what should change in it?" Kai then finishes the one you chose in full and writes `docs/design/<feature>/spec.md`, the written details a builder follows, and Robin adds the checks that prove it works.
 
 Run it once per feature that needs screens, before or during the build.
 
@@ -246,7 +246,7 @@ Run it once per feature that needs screens, before or during the build.
 /ck:plan
 ```
 
-Quinn lays the whole release out as a staged plan, `docs/build-plan.md`. It is a table in phases, then stages: each stage is one job with one owner, and each row has its state. Under the table, each stage has an entry with enough detail for a fresh session to do the job alone.
+Quinn lays out the whole first version as a staged plan, `docs/build-plan.md`. It is a table in phases (big blocks of work), then stages (single jobs): each stage is one job with one owner, and each row says where that job stands. Under the table, each stage has a note with enough detail for a new session to do the job alone.
 
 A Trimtail row might read:
 
@@ -280,11 +280,11 @@ A few words first:
 /ck:start
 ```
 
-With nothing after it, `/ck:start` brings the plan's State column up to date from the sessions and their pull requests, republishes the plan's page and gives you its link. Then it puts up a chip for each stage that could start now, three at a time. If more are ready, typing `/ck:start` again offers the next ones.
+With nothing after it, `/ck:start` brings the plan's State column (where each job stands) up to date from the sessions and their pull requests, refreshes the plan's page and gives you its link. Then it puts up a chip for each stage that could start now, three at a time. If more are ready, typing `/ck:start` again offers the next ones.
 
 To open one stage by name, type it after the command: `/ck:start R1-P2-S1`. If that stage waits on another that is not done, ck asks before opening it.
 
-Keep one session as the coordinator for the plan, the place you type `/ck:start`. It does none of a stage's work itself.
+Keep one session as the board session for the plan, the place you type `/ck:start`. It only keeps track; it does none of a stage's work itself.
 
 ### A stage session
 
@@ -299,15 +299,15 @@ Back on the board, say `running R1-P2-S1` once you have started it, if the board
 
 ### "merge N"
 
-Nothing joins your product until you say so. When a stage's work is ready, say `merge` and the pull request's number, such as `merge 42`, in a message of its own. Saying `merge R1-P2-S1` in the coordinator session works too: it marks the draft ready, merges it, marks the row done, and says what could start now.
+Nothing joins your product until you say so. When a stage's work is ready, say `merge` and the pull request's number, such as `merge 42`, in a message of its own. Saying `merge R1-P2-S1` in the board session works too: it merges the work, marks the row done, and says what could start now.
 
-If one of the hosted checks is failing or still running, ck says which and asks "Merge anyway?"
+If one of the automatic tests that run on GitHub is failing or still running, ck says which and asks "Merge anyway?"
 
 When a stage that is done later turns out to have a fault, `/ck:start fix R1-P2-S1 <what is wrong>` puts up a chip for a session that fixes that one fault. The stage stays done.
 
 ### "log it" and the records
 
-ck can write your project's working rules into its `CLAUDE.md`, with `/ck:claude-md`. Those rules keep two records up to date: the roadmap's list of what works and what is missing, and the release table. They are not written as each stage merges. When you want them brought up to date, say "log it": a session writes the records on a branch of its own and opens a draft pull request titled `Log it: <what> (<lane>, #<PRs>)`, which merges on "merge N" like any other.
+ck can write your project's working rules into its `CLAUDE.md`, with `/ck:claude-md`. Those rules keep two records: the roadmap's list of what works and what is missing, and the list of versions released. They are not updated each time a stage merges. When you want them brought up to date, say "log it": a session writes the records on a branch of its own and opens a draft pull request whose title starts `Log it:`, which merges on "merge N" like any other.
 
 ### The quick path: `/ck:do`
 
@@ -324,25 +324,25 @@ ck replies with a plan of a few lines, such as:
 Go?
 ```
 
-Say "go". The personas work in the background, each on its own model tier. Add "mockup first" to the task to see a drawing before anything is built; you answer "ok" to it. When the build is back, ck says what changed and whether the tests pass, and asks: merge, open a pull request, or discard. There are no documents and no review pages on this path.
+Say "go". The personas work in the background, each on its own Claude model. Add "mockup first" to the task to see a drawing before anything is built; you answer "ok" to it. When the build is back, ck says what changed and whether the tests pass, and asks: merge, open a pull request, or discard. There are no documents and no review pages on this path.
 
-If the task is too big for the quick path (more than three steps, a choice between options, or a pipeline document), `/ck:do` says so and points you to the right command.
+If the task is too big for the quick path (more than three steps, a choice between options, or one of the documents from Part 2), `/ck:do` says so and names the right command.
 
 ### Tester reports: `/ck:issue`
 
-When someone testing Trimtail sends you a report, paste it after the command: an email, a message, a TestFlight note or a screenshot.
+GitHub is the website where your project's files are kept. It also keeps a list of reported problems and requests, each one called an issue. When someone testing Trimtail sends you a report, paste it after the command: an email, a message, a note from Apple's TestFlight testing app, or a screenshot.
 
 ```
 /ck:issue The booking screen goes blank when I pick Saturday.
 ```
 
-ck decides whether it is a bug, a feature or a task (it asks "Bug, feature or task?" if it cannot tell), fills in your repository's form, and searches for an issue that already covers it. The draft is shown to you first, with no tester's name, email or phone number in it. Say `file` to send it to GitHub, or say what to change. If an open issue already covers it, the draft is a comment on that issue instead.
+ck decides whether it is a bug, a feature or a task (it asks "Bug, feature or task?" if it cannot tell), fills in your project's report form on GitHub, and searches for an issue that already covers it. The draft is shown to you first, with no tester's name, email or phone number in it. Say `file` to send it to GitHub, or say what to change. If an open issue already covers it, the draft is a comment on that issue instead.
 
 Every bug carries a **Test case:** line: the rows of the journey card that caught it, or `none`.
 
-To set up a repository for this, type `/ck:issue templates`. It writes the bug, feature and task forms the repository lacks, adds a Test case box to the bug form, makes the `to verify` and `verified` labels, and lists the settings to add in GitHub. All of it is shown first, and written only when you say `write`.
+To set up a project on GitHub for this, type `/ck:issue templates`. It writes the bug, feature and task forms the project lacks, adds a Test case box to the bug form, makes the `to verify` and `verified` labels (tags shown on an issue), and lists the settings to add in GitHub. All of it is shown first, and written only when you say `write`.
 
-### Testing: `/ck:cards` and the verify loop
+### Testing, and checking the fixes: `/ck:cards`
 
 A journey card is a written walk through one thing a person does with Trimtail, such as booking a groom, step by step, with what should happen at each row. Cards live in `docs/journeys/`, with a guide in `docs/journeys/README.md`.
 
@@ -355,7 +355,7 @@ With nothing after it, ck puts up a chip for a Robin session that runs every car
 Then the loop:
 
 1. A bug is fixed and its pull request is merged. The bug is labeled `to verify`.
-2. You type `/ck:cards verify`. ck lists the bugs waiting to be checked and puts up a chip for a Robin session that re-runs exactly the cards behind them (about $3 a card). To check a group only, add issue numbers, epics or a file of issue numbers: `/ck:cards verify 41 44`.
+2. You type `/ck:cards verify`. ck lists the bugs waiting to be checked and puts up a chip for a Robin session that re-runs exactly the cards behind them (about $3 a card). To check a group only, add issue numbers, a parent issue that groups others, or a file of issue numbers: `/ck:cards verify 41 44`.
 3. Robin labels each bug `verified` when its rows pass, or re-opens it with what Robin saw.
 
 Each run ends by rebuilding the project's bug list page from GitHub.
@@ -366,14 +366,14 @@ Each run ends by rebuilding the project's bug list page from GitHub.
 /ck:cost
 ```
 
-Shows what this session has cost so far, in tokens and dollars: a row per lane (the main session, each persona, Claude Code's own background calls) and a column per kind of token. Once a session has a pull request, a line after each answer shows the cost so far, and at merge the pull request gets a comment with its cost. `/ck:cost history` lists each pull request's cost.
+Shows what this session has cost so far, in dollars and in tokens (the units Claude's use is counted in): a row for the main session, each persona, and Claude Code's own behind-the-scenes work, and a column for each kind of token. Once a session has a pull request, a line after each answer shows the cost so far, and at merge the pull request gets a comment with its cost. `/ck:cost history` lists each pull request's cost.
 
 ### How a release of ck reaches you
 
-ck itself ships new versions often, and every one is in the [release notes](../RELEASES.md). A new version reaches projects from two places:
+ck itself ships new versions often, and every one is in the [release notes](../RELEASES.md). A new version reaches projects from two marketplaces (the places a plugin is installed from):
 
-- **Stable** is the `code-katz` marketplace on GitHub. If you installed ck the normal way, this is where yours comes from. It moves to a new version only after that version has been tried.
-- **The test channel**, ck-next, is a test marketplace on the maker's own computer. A few projects use it, so they get each release first, and each release is run there on a real project before it is called done.
+- **The regular marketplace** is `code-katz` on GitHub. If you installed ck the normal way, this is where yours comes from. It moves to a new version only after that version has been tried.
+- **The test marketplace**, ck-next, is on the maker's own computer. A few projects use it, so they get each release first, and each release is run there on a real project before it is called done.
 
 Each points to one version at a time.
 

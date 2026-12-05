@@ -29,7 +29,7 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** `/ck:river` is typed; River greets and asks what problem to frame. Then a background task row labeled `ck:river`.
 
-**Narration:** You can work with a persona two ways. Type slash ck colon river and this session becomes River. Or Claude hands one task to River in the background, as a helper that reports back. A helper runs on its own Claude model, so judgment work gets the strongest model, and everyday building gets a less expensive one. Most of the time the commands cast the right people for you.
+**Narration:** You can work with a persona two ways. Type slash ck colon river and this session becomes River. Or Claude hands one task to River in the background, as a helper that reports back. A helper runs on its own Claude model, so big decisions get the strongest model, and everyday building gets a less expensive one. Most of the time the commands bring in the right people for you.
 
 ### Scene 4. Commands run only when typed (0:40, clock 2:35)
 
@@ -69,7 +69,7 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** Typed: `/ck:opportunity A booking app for a small dog-grooming shop: owners book a groomer and a time on their phone, and the shop sees the day on one screen.` The reply: "Writing the opportunity analysis. River is framing it and up to four specialists are writing their sections; this takes a few minutes and runs in the background. I'll tell you when it's ready." Cut to the finished review page with its question at the top.
 
-**Narration:** Chapter two: from idea to plan. Start with slash ck colon opportunity and the idea in a sentence. River frames it, and specialists each write a section on the market, the build, and the field, with a source for every claim. The review page asks: imagine this was built and nobody wanted it; what did we get wrong? If you already know your idea is worth doing, you can skip this and start at the brief.
+**Narration:** Chapter two: from idea to plan. Start with slash ck colon opportunity and the idea in a sentence. River sets out the idea, and specialists each write a section on the market, on how hard it is to build, and on the shop's line of work, with a source for every claim. The review page asks: imagine this was built and nobody wanted it; what did we get wrong? If you already know your idea is worth doing, you can skip this and start at the brief.
 
 ### Scene 10. Market research, optional (0:25, clock 6:35)
 
@@ -85,45 +85,45 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 ### Scene 12. Team (0:30, clock 7:40)
 
-**On screen:** Typed: `/ck:team`. Cut to `docs/TEAM.md`'s cast. Then `/ck:team show` and its list.
+**On screen:** Typed: `/ck:team`. Cut to the team list in `docs/TEAM.md`. Then `/ck:team show` and its list.
 
-**Narration:** Slash ck colon team chooses who works on Trimtail and who owns what, and names any seat that is missing. Team show lists the team, and team invite or team drop changes it.
+**Narration:** Slash ck colon team chooses who works on Trimtail and who owns what, and names any kind of specialist the product still needs. Team show lists the team, and team invite or team drop changes it.
 
 ### Scene 13. PRD (0:35, clock 8:15)
 
-**On screen:** Typed: `/ck:prd`. Cut to the PRD's review page with the premortem question at the top.
+**On screen:** Typed: `/ck:prd`. Cut to the PRD's review page with its "what went wrong?" question at the top.
 
-**Narration:** The PRD, the product requirements document, spells out everything Trimtail must do. River drafts it from the brief and adds a premortem: imagine this shipped on time and did not move the number; what went wrong? Add dash dash panel to have three specialists on three models challenge it first.
+**Narration:** The PRD, the product requirements document, spells out everything Trimtail must do. River drafts it from the brief and asks you to imagine it has already failed: imagine this shipped on time and did not move the number; what went wrong? Add dash dash panel to have three specialists on three models challenge it first.
 
 ### Scene 14. Roadmap (0:25, clock 8:40)
 
-**On screen:** Typed: `/ck:roadmap`. Cut to `ROADMAP.md` with its three tiers.
+**On screen:** Typed: `/ck:roadmap`. Cut to `ROADMAP.md` with its three groups.
 
-**Narration:** The roadmap sorts the requirements into three tiers and puts them in the order to build. Run it again later and it adds a dated note of what changed.
+**Narration:** The roadmap sorts the requirements into three groups, from must-have to later, and puts them in the order to build. Run it again later and it adds a dated note of what changed.
 
 ### Scene 15. Architecture (0:30, clock 9:10)
 
 **On screen:** Typed: `/ck:architecture`. Cut to the review page, scrolled to the alternatives it turned down.
 
-**Narration:** Akira recommends how to build Trimtail, with the alternatives turned down and a premortem. You don't need to follow every technical choice. Comment where something is unclear, and ask what it means for cost or speed.
+**Narration:** Akira recommends how to build Trimtail, with the other options it turned down and the ways it could fail. You don't need to follow every technical choice. Comment where something is unclear, and ask what it means for cost or speed.
 
 ### Scene 16. Brand guide (0:40, clock 9:50)
 
 **On screen:** Typed: `/ck:brand-guide`. The first gallery with five directions, each with a Trimtail screen. A comment picks two. Cut to the second gallery, then to `brand/final/`.
 
-**Narration:** The brand guide takes three rounds. First, a gallery of brand directions, each shown on a real screen; you pick two or three. Then those are worked up in full and you pick one. Last, the brand guide and the finished assets are written. If a plain look is fine for now, skip it.
+**Narration:** The brand guide takes three rounds. First, a gallery of possible looks for the brand, each shown on a real screen; you pick two or three. Then those are worked up in full and you pick one. Last, the brand guide and the finished logo, colors and files are written. If a plain look is fine for now, skip it.
 
 ### Scene 17. Design (0:45, clock 10:35)
 
 **On screen:** Typed: `/ck:design booking screen`. The gallery with variants A, B and C, including empty, loading and error states. A comment: "B, with a bigger time picker." Cut to the finished screen and `docs/design/booking-screen/spec.md`.
 
-**Narration:** For each feature with screens, slash ck colon design draws three versions, each with its empty, loading and error states. You pick one and say what to change. Kai finishes it in full with a design spec, and Robin adds the checks that prove it works.
+**Narration:** For each feature with screens, slash ck colon design draws three versions, each showing how it looks when empty, while loading, and when something goes wrong. You pick one and say what to change. Kai finishes it in full with the written details a builder follows, and Robin adds the checks that prove it works.
 
 ### Scene 18. The plan (0:50, clock 11:25)
 
 **On screen:** Typed: `/ck:plan`. The plan's review page: the table with Stage, What, Who and State, and the row `R1-P2-S1 | Build the booking calendar | Akira, build | not started; could start now`. Then: "Approve the plan as it stands? `/ck:start` opens sessions from an approved plan." Typed: `yes`. Reply: "The plan is approved."
 
-**Narration:** Last, slash ck colon plan. Quinn lays the release out in phases and stages: one job and one owner per row, and each row's state. The job word sets the model and effort that stage runs at. Review it like any page, then approve it. Slash ck colon start opens sessions from the approved plan.
+**Narration:** Last, slash ck colon plan. Quinn lays out the first version in phases and stages: one job and one owner per row, and where each job stands. The job word sets the model and effort that stage runs at. Review it like any page, then approve it. Slash ck colon start opens sessions from the approved plan.
 
 ### Scene 19. The panel, any time (0:20, clock 11:45)
 
@@ -139,17 +139,17 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** Typed: `/ck:start`. The plan page's link, then three chips, the first `[R1-P2-S1] [Akira Opus high] Build the booking calendar`, and the line "Chip up: ... Click it to start it."
 
-**Narration:** Chapter three: building it. Slash ck colon start is your board. It brings every row's state up to date, republishes the plan's page, and puts up a chip for each stage that could start now, three at a time. Keep this as your coordinator session. It does none of the work itself.
+**Narration:** Chapter three: building it. Slash ck colon start is your board. It brings every job's progress up to date, refreshes the plan's page, and puts up a chip for each stage that could start now, three at a time. Keep this as your coordinator session. It does none of the work itself.
 
 ### Scene 21. A stage session (0:45, clock 13:15)
 
-**On screen:** The chip is clicked. The new session checks its model and effort, works, and opens a draft pull request. The sidebar shows it beside the coordinator.
+**On screen:** The chip is clicked. The new session checks its model and effort, works, and opens a draft pull request. The sidebar shows it beside the board session.
 
 **Narration:** Click a chip and the stage gets a session of its own. It works on its own branch, a separate copy of the files, so nothing else is disturbed. When it is done, it opens a draft pull request: a request to bring the change into Trimtail, not yet ready to merge. It shows you what it made, with a link.
 
 ### Scene 22. Merge on your word, and fixes (0:35, clock 13:50)
 
-**On screen:** In the coordinator, typed: `merge R1-P2-S1`. The board marks the row done and names what could start now. Then typed: `/ck:start fix R1-P2-S1 the calendar skips Sundays`, and a fix chip appears.
+**On screen:** In the board session, typed: `merge R1-P2-S1`. The board marks the row done and names what could start now. Then typed: `/ck:start fix R1-P2-S1 the calendar skips Sundays`, and a fix chip appears.
 
 **Narration:** Nothing merges until you say so. Say merge and the stage, or the pull request's number, in a message of its own. ck merges it, marks the row done, and tells you what can start now. If a finished stage turns out to have a fault, start fix puts up a chip for a session that fixes that one fault.
 
@@ -157,7 +157,7 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** Typed: `log it`. A draft pull request titled `Log it: the booking calendar (R1-P2-S1, #12)`.
 
-**Narration:** Your project's records, what works and what is missing, and the release table, are brought up to date when you say log it. They go on their own branch and merge on your word, like everything else.
+**Narration:** Your project's records, what works and what is missing, and the list of versions, are brought up to date when you say log it. They go on their own branch and merge on your word, like everything else.
 
 ### Scene 24. The quick path (0:45, clock 15:00)
 
@@ -169,17 +169,17 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** Typed: `/ck:issue The booking screen goes blank when I pick Saturday.` The draft bug, with its form, labels and `**Test case:** none`, and "Say `file`, or say what to change." Typed: `file`. The reply: `#14` and its link. Then `/ck:issue templates`, briefly.
 
-**Narration:** When a tester sends you a report, paste it after slash ck colon issue. ck sorts it as a bug, a feature or a task, fills in your form, checks for an issue that already covers it, and strips out the tester's name and email. Nothing goes to GitHub until you say file. Issue templates sets up the forms and labels the first time.
+**Narration:** When a tester sends you a report, paste it after slash ck colon issue. ck sorts it as a bug, a feature or a task, fills in your report form, checks your project's list of reported problems on GitHub for one that already covers it, and strips out the tester's name and email. Nothing goes to GitHub until you say file. Issue templates sets up the report forms and tags the first time.
 
-### Scene 26. Testing and the verify loop (0:55, clock 16:40)
+### Scene 26. Testing, and checking the fixes (0:55, clock 16:40)
 
 **On screen:** Typed: `/ck:cards`. The cost line and a Robin chip. Cut to the review page of draft issues, and `file`. Then, after a fix merges, the bug's `to verify` label. Typed: `/ck:cards verify`. The table of bugs, a chip, and the result: one bug `verified`, one re-opened with Robin's note.
 
-**Narration:** Robin tests with journey cards: written walks through what a person does, like booking a groom. Slash ck colon cards puts up a chip for a Robin session that runs them, and each fault becomes a draft issue you file with one word. When a fix merges, its bug is marked to verify. Cards verify re-runs exactly the cards behind those bugs. Each is marked verified, or re-opened with what Robin saw.
+**Narration:** Robin tests with journey cards: written walks through what a person does, like booking a groom. Slash ck colon cards puts up a chip for a Robin session that runs them, and each fault becomes a draft report you send to GitHub with one word. When a fix merges, its bug is marked to verify. Cards verify re-runs exactly the cards behind those bugs. Each is marked verified, or re-opened with what Robin saw.
 
 ### Scene 27. What it cost (0:25, clock 17:05)
 
-**On screen:** Typed: `/ck:cost`. The table by lane and kind of token, with dollars. Then `/ck:cost history`.
+**On screen:** Typed: `/ck:cost`. The cost table, a row per persona and a column per kind of token, with dollars. Then `/ck:cost history`.
 
 **Narration:** Slash ck colon cost shows what this session has cost, by persona and in dollars. Cost history lists each pull request's cost.
 
@@ -187,7 +187,7 @@ Each scene gives what is on screen, the narration, and its running time. The clo
 
 **On screen:** The release notes page, `RELEASES.md`, with its table of versions.
 
-**Narration:** ck ships new versions often, and every one is in the release notes. Each new version goes to a test channel first and is tried on real projects. The stable channel, where your copy comes from, moves only after that.
+**Narration:** ck ships new versions often, and every one is in the release notes. Each new version goes out to a few test projects first and is tried there. The regular version, the one you install, moves only after that.
 
 ### Scene 29. Close (0:20, clock 17:55)
 
