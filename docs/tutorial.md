@@ -124,6 +124,8 @@ Most steps run in the background for a few minutes. You can keep working; Claude
 
 ### 1. Opportunity: is this worth building?
 
+**The goal:** Decide whether the idea is worth building before you spend anything on it.
+
 ```
 /ck:opportunity A booking app for a small dog-grooming shop: owners book a groomer and a time on their phone, and the shop sees the day on one screen.
 ```
@@ -136,6 +138,8 @@ The review page asks one question at the top: "Imagine this was built and nobody
 
 ### 2. Market research: go deeper (optional)
 
+**The goal:** Learn how the market really works, with a source behind every finding, before you commit to a direction.
+
 ```
 /ck:market-research how grooming shops take bookings today
 ```
@@ -146,6 +150,8 @@ Toni plans the questions, researchers answer them from the web at the same time,
 
 ### 3. Brief: the problem, the user, the number
 
+**The goal:** Agree on the one problem, the one main user and the one number Trimtail must move, and the smallest version that moves it.
+
 ```
 /ck:brief
 ```
@@ -155,6 +161,8 @@ With an opportunity analysis in place, you type nothing after the command; the b
 The review asks: "Is the smaller first version under Scope the one to build, or does the idea need its full shape?" For Trimtail, the smaller version might be bookings only, with no payments.
 
 ### 4. Team: who works on this product
+
+**The goal:** Put the right specialists on the product, and give every document one owner.
 
 ```
 /ck:team
@@ -170,6 +178,8 @@ Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, A
 
 ### 5. PRD: the full requirements
 
+**The goal:** Write down everything the product must do, clearly enough that each part can be built and checked.
+
 ```
 /ck:prd
 ```
@@ -180,6 +190,8 @@ Add `--panel` (`/ck:prd --panel`) to have three specialists on three different C
 
 ### 6. Roadmap: what to build first
 
+**The goal:** Decide what gets built first, and what waits.
+
 ```
 /ck:roadmap
 ```
@@ -187,6 +199,8 @@ Add `--panel` (`/ck:prd --panel`) to have three specialists on three different C
 River sorts the PRD's requirements into three tiers, each with a sign that it worked, and Quinn puts them in the order to build and writes `ROADMAP.md`. Running it again later updates the roadmap and adds a dated entry saying what changed.
 
 ### 7. Architecture: how it will be built
+
+**The goal:** Choose how the product will be built, knowing what was turned down and why.
 
 ```
 /ck:architecture
@@ -197,6 +211,8 @@ Akira recommends how to build Trimtail, from the PRD and the roadmap, with the a
 You do not have to understand every technical choice. Comment where something is unclear, and ask what a choice means for cost, speed or what you can change later.
 
 ### 8. Brand guide: how it looks
+
+**The goal:** Give the product one look that every screen follows.
 
 ```
 /ck:brand-guide
@@ -212,6 +228,8 @@ Three rounds:
 
 ### 9. Design: three versions of each screen
 
+**The goal:** See and choose each screen before any of it is built.
+
 ```
 /ck:design booking screen
 ```
@@ -221,6 +239,8 @@ Type the feature's name, or its requirement number in the PRD, after the command
 Run it once per feature that needs screens, before or during the build.
 
 ### 10. Plan: the approved staged plan
+
+**The goal:** Turn the roadmap into jobs a session can each pick up alone, in a plan you approve.
 
 ```
 /ck:plan
