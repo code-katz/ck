@@ -8,18 +8,21 @@
   <img src="docs/images/ck-prompts.png" alt="/ck:brief Dog groomer booking app (River, the product manager, writes the brief). /ck:architecture (Akira, the lead developer, designs how it is built). /ck:design booking screen (Kai, the designer, draws three versions to pick from). /ck:plan (Quinn, the project manager, plans the build). /ck:do Build the booking screen (Sasha, the frontend developer, builds it)." width="100%">
 </p>
 
-### Stop prompting. Start leading. A complete product team, inside Claude.
+### Prompt smarter. Your team does the rest.
 
-| | |
-|---|---|
-| **👑 You are the CEO**<br>Build your vision on Claude in days. You set the direction; your team does the work. | **🧑‍💻 Direct technical team members**<br>A product manager, a marketer, developers, a designer, a tester and a security lead, ready the moment you are. |
-| **🔁 Use established product lifecycle workflows**<br>The proven path real product teams follow, from idea to research, requirements, roadmap, design and build. | **🎯 Improve Claude's accuracy, reduce Claude's costs**<br>Specialists who check each other's work, and the right Claude model for every job. |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/ck-points-dark.png">
+  <img src="docs/images/ck-points-light.png" alt="You are the CEO: Build your vision on Claude in days. You set the direction; your team does the work. Direct your technical team: A product manager, a marketer, developers, a designer, a tester and a security lead, ready the moment you are. Proven workflows, built in: The proven path real product teams follow, from idea to research, requirements, roadmap, design and build. Better results, less usage: Specialists who check each other's work, and the right Claude model for every job." width="100%">
+</picture>
 
 You have the idea. ck gives you the team to build it. No coding background needed: ck handles how code gets written, tested and shipped, so you can stay focused on what you are building and why.
 
 ---
 
-## 👑 You are the CEO
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/head-ceo-dark.png">
+  <img src="docs/images/head-ceo-light.png" alt="You are the CEO" width="100%">
+</picture>
 
 AI can produce work faster than anyone can check it. ck puts you in charge of the pace, so quality keeps up with speed.
 
@@ -30,7 +33,10 @@ AI can produce work faster than anyone can check it. ck puts you in charge of th
 
 You make the calls. Your team makes it happen.
 
-## 🧑‍💻 Direct technical team members
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/head-team-dark.png">
+  <img src="docs/images/head-team-light.png" alt="Direct your technical team" width="100%">
+</picture>
 
 Every role is written down once, so you never explain the job again. Just hand over the work.
 
@@ -44,13 +50,19 @@ Every role is written down once, so you never explain the job again. Just hand o
 
 Need more? Frontend and backend developers, an operations lead, a brand artist and a business advisor are ready to join.
 
-## 🔁 Use established product lifecycle workflows
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/head-workflows-dark.png">
+  <img src="docs/images/head-workflows-light.png" alt="Proven workflows, built in" width="100%">
+</picture>
 
 **Idea → market research → brief → product requirements → roadmap → build plan → design → build.**
 
 The same path successful product teams follow, built in. Every step produces a polished document saved in your project, in the same shape every time. Not sure what is next? Type `/ck:next` and ck tells you.
 
-## 🎯 Improve Claude's accuracy, reduce Claude's costs
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/head-results-dark.png">
+  <img src="docs/images/head-results-light.png" alt="Better results, less usage" width="100%">
+</picture>
 
 **Sharper results.** The one who builds something is the worst person to check it, so ck brings in a fresh pair of eyes: Robin tests and Morgan challenges work they did not write. Every document is checked before you see it, and for the big decisions, three team members on three different Claude models debate it out so you see every angle.
 
