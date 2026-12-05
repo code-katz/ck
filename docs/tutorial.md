@@ -8,7 +8,7 @@ It has three parts:
 2. [From opportunity to plan](#part-2-from-opportunity-to-plan): the steps that turn an idea into an approved build plan.
 3. [Development cycles](#part-3-development-cycles): how the plan is built, tested and released, one piece at a time.
 
-**The example.** One made-up product runs through the whole tutorial: **Trimtail**, a booking app for a small dog-grooming shop. Owners pick a groomer and a time on their phone; the shop sees the day's bookings on one screen. Wherever you see Trimtail, put your own idea in its place.
+**The example.** One made-up product runs through the whole tutorial: a booking app for a mobile bike repair van. Riders book a repair at home, see when the van will arrive, and pay when the job is done; the mechanic gets a route for the day. It needs screens to design, an app for riders, the system behind it that keeps the bookings and payments, and a launch to market. It starts as "the bike repair app" and gets its name, **Kickstand**, in Part 2. Wherever you see it, put your own idea in its place.
 
 If you have not installed ck yet, follow [How to start](../README.md#how-to-start) in the README first.
 
@@ -81,11 +81,11 @@ A session is one conversation with Claude Code, shown as a row in the app's side
 
 ck never opens a session by itself. When a command has work for a new session, it puts up a **chip**: a card in the conversation with the session's title on it. The session starts only when you click the chip. A typical line from ck is:
 
-> Chip up: `[R1-P2-S1] [Akira Opus high] Build the booking calendar`. Click it to start it.
+> Chip up: `[R1-P2-S1] [Akira Opus medium] Build the day's route`. Click it to start it.
 
 ### Each stage on its own model and effort
 
-Each job runs on the Claude model and the effort it needs. The effort is how hard the model thinks before it answers: higher effort is slower and costs more. Designing something new gets the strongest setting; a small edit gets a cheaper one. The session's title shows both at a glance: in `[R1-P2-S1] [Akira Opus high] Build the booking calendar`, Akira does the job, on Claude Opus, at high effort.
+Each job runs on the Claude model and the effort it needs. The effort is how hard the model thinks before it answers: higher effort is slower and costs more. Designing something new gets the strongest setting; a small edit gets a cheaper one. The session's title shows both at a glance: in `[R1-P2-S1] [Akira Opus medium] Build the day's route`, Akira does the job, on Claude Opus, at medium effort.
 
 Every session checks its own model and effort before it does any work. If they are not the ones its stage is planned for, it stops and says:
 
@@ -101,7 +101,7 @@ This is the rule behind everything else. Every name, number, priority and choice
 
 ## Part 2: From opportunity to plan
 
-This part takes Trimtail from a sentence to an approved build plan. Each step writes one document into your project folder, in the same shape every time, and most end with a review page.
+This part takes the bike repair app from a sentence to an approved build plan, and gives it a name on the way. Each step writes one document into your project folder, in the same shape every time, and most end with a review page.
 
 Type `/ck:next` at any point to see this path as a table:
 
@@ -110,6 +110,7 @@ Type `/ck:next` at any point to see this path as a table:
 | 1 | `/ck:opportunity <idea>` | `docs/opportunity.md` | Yes, if you start from `/ck:brief <idea>` |
 | 2 | `/ck:market-research` | `docs/market-research.md` | Yes, it is optional |
 | 3 | `/ck:brief` | `docs/brief.md` | No |
+| any | `/ck:panel <question>` | `docs/decisions/` | Any time you face a hard choice; here it names the product |
 | 4 | `/ck:team` | `docs/TEAM.md` | It is the usual next step; the PRD can run without it |
 | 5 | `/ck:prd` | `docs/PRD.md` | No |
 | 6 | `/ck:roadmap` | `ROADMAP.md` | No |
@@ -127,7 +128,7 @@ Most steps run in the background for a few minutes. You can keep working; Claude
 **The goal:** Decide whether the idea is worth building before you spend anything on it.
 
 ```
-/ck:opportunity A booking app for a small dog-grooming shop: owners book a groomer and a time on their phone, and the shop sees the day on one screen.
+/ck:opportunity A booking app for a mobile bike repair van: riders book a repair at home, see when the van will arrive, and pay when it is done; the mechanic gets a route for the day.
 ```
 
 River sets out the idea. Then Toni (the market), Akira (how hard it is to build) and a specialist in the product's field each write a section with a source behind every claim, and River puts them together. You get `docs/opportunity.md`: what the product is, who it is for, what the market looks like, and whether it is worth doing.
@@ -141,7 +142,7 @@ The review page asks one question at the top: "Imagine this was built and nobody
 **The goal:** Learn how the market really works, with a source behind every finding, before you commit to a direction.
 
 ```
-/ck:market-research how grooming shops take bookings today
+/ck:market-research how mobile bike mechanics take bookings today
 ```
 
 Toni plans the questions, several researchers answer them from the web at the same time, a final check marks anything without a source or that contradicts itself, and Toni writes `docs/market-research.md`. The words after the command are an optional focus. The review asks: "Which finding here would change what you build, and which do you not believe?"
@@ -150,15 +151,29 @@ Toni plans the questions, several researchers answer them from the web at the sa
 
 ### 3. Brief: the problem, the user, the number
 
-**The goal:** Agree on the one problem, the one main user and the one number Trimtail must move, and the smallest version that moves it.
+**The goal:** Agree on the one problem, the one main user and the one number the app must move, and the smallest version that moves it.
 
 ```
 /ck:brief
 ```
 
-With an opportunity analysis in place, you type nothing after the command; the brief starts from it. Toni first looks at similar products already on the market, then River writes `docs/brief.md`: the problem, the one main user, the number that should move if Trimtail works, and a smaller first version.
+With an opportunity analysis in place, you type nothing after the command; the brief starts from it. Toni first looks at similar products already on the market, then River writes `docs/brief.md`: the problem, the one main user, the number that should move if the app works, and a smaller first version.
 
-The review asks: "Is the smaller first version under Scope the one to build, or does the idea need its full shape?" For Trimtail, the smaller version might be bookings only, with no payments.
+The review asks: "Is the smaller first version under Scope the one to build, or does the idea need its full shape?" For the bike repair app, the smaller version might be booking a repair only, with no live arrival times and no paying in the app.
+
+### Naming it: a panel
+
+**The goal:** Give the product a name you are happy to build a brand on.
+
+```
+/ck:panel What should we call a booking app for a mobile bike repair van?
+```
+
+ck has no step whose only job is naming, and the brand guide uses the name it is given. The panel is the right tool for a choice like this: River, Toni and Kai argue the question, each on a different Claude model, and a memo in `docs/decisions/` shows the names they put forward and where they disagree. For the bike repair app, the memo might weigh Spokesmith, Pedal Call, Wrench Wagon and Kickstand. You pick; here, **Kickstand**: a friendly bike word that hints at "park it and we'll come to you".
+
+ck does not check whether a name is already in use. Do that yourself before you build a brand on it.
+
+The panel works for any hard question, at any step. Later, for example: `/ck:panel Should Kickstand charge a call-out fee?`
 
 ### 4. Team: who works on this product
 
@@ -168,7 +183,7 @@ The review asks: "Is the smaller first version under Scope the one to build, or 
 /ck:team
 ```
 
-River picks specialists from ck's full list, each one accepts or turns down the job, and River writes `docs/TEAM.md`: who is on Trimtail, who owns which document, and which kind of specialist is still missing. The review asks: "Is anyone on this cast who should not be, and is any seat missing that the product cannot do without?"
+River picks specialists from ck's full list, each one accepts or turns down the job, and River writes `docs/TEAM.md`: who is on Kickstand, who owns which document, and which kind of specialist is still missing. The review asks: "Is anyone on this cast who should not be, and is any seat missing that the product cannot do without?"
 
 Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, Alex and Morgan), kept in a small settings file, `.claude/ck-team.conf`, and ck suggests and uses only these. To see or change it without the full document:
 
@@ -184,7 +199,7 @@ Every project starts with a core team (River, Quinn, Akira, Sasha, Kai, Robin, A
 /ck:prd
 ```
 
-PRD stands for product requirements document: everything Trimtail must do, written so each part can be built and checked. River drafts `docs/PRD.md` from the brief, an automatic check makes sure nothing required is missing, and River adds a premortem: a short exercise that imagines the product has failed and asks why, before anything is built. The review asks: "Imagine this shipped on time and did not move the number. What went wrong?"
+PRD stands for product requirements document: everything Kickstand must do, written so each part can be built and checked. River drafts `docs/PRD.md` from the brief, an automatic check makes sure nothing required is missing, and River adds a premortem: a short exercise that imagines the product has failed and asks why, before anything is built. The review asks: "Imagine this shipped on time and did not move the number. What went wrong?"
 
 Add `--panel` (`/ck:prd --panel`) to have three specialists on three different Claude models challenge the draft before River rewrites it. It adds about half the cost of the run.
 
@@ -206,7 +221,7 @@ River sorts the PRD's requirements into three groups, from must-have to later, e
 /ck:architecture
 ```
 
-Akira recommends how to build Trimtail, from the PRD and the roadmap, with the other options it turned down and a premortem, in `docs/ARCHITECTURE.md`. With `--panel`, Morgan, Alex and Jordan challenge the draft first on three models.
+Akira recommends how to build Kickstand, from the PRD and the roadmap, with the other options it turned down and a premortem, in `docs/ARCHITECTURE.md`. With `--panel`, Morgan, Alex and Jordan challenge the draft first on three models.
 
 You do not have to understand every technical choice. Comment where something is unclear, and ask what a choice means for cost, speed or what you can change later.
 
@@ -220,7 +235,7 @@ You do not have to understand every technical choice. Comment where something is
 
 Three rounds:
 
-1. Toni writes how Trimtail should stand out from others like it, Iris designs four to six possible looks for the brand, and Kai shows a Trimtail screen in each. You pick two or three on a gallery page: "Which two or three directions should go forward, and what should change in them?"
+1. Toni writes how Kickstand should stand out from others like it, Iris designs four to six possible looks for the brand, and Kai shows a Kickstand screen in each. You pick two or three on a gallery page: "Which two or three directions should go forward, and what should change in them?"
 2. Your picks are worked up in full in a second gallery: "Which one is the brand, and what are the final changes?"
 3. Iris and Kai write `docs/brand-guide.md`, a record of the chosen direction in `docs/decisions/`, and the finished logo, colors and other files under `brand/final/`.
 
@@ -248,11 +263,11 @@ Run it once per feature that needs screens, before or during the build.
 
 Quinn lays out the whole first version as a staged plan, `docs/build-plan.md`. It is a table in phases (big blocks of work), then stages (single jobs): each stage is one job with one owner, and each row says where that job stands. Under the table, each stage has a note with enough detail for a new session to do the job alone.
 
-A Trimtail row might read:
+A Kickstand row might read:
 
 | Stage | What | Who | State |
 |---|---|---|---|
-| R1-P2-S1 | Build the booking calendar | Akira, build | not started; could start now |
+| R1-P2-S1 | Build the day's route | Akira, build | not started; could start now |
 
 The job word (design, build, edit, review or write) sets the model and the effort that stage runs at.
 
@@ -260,13 +275,12 @@ After the review, ck asks: "Approve the plan as it stands? `/ck:start` opens ses
 
 For one piece of work later, such as a new feature after launch, type the work after the command: `/ck:plan Add reminder texts`. That plan goes under `docs/plan/`.
 
-**Any time: the panel.** When a decision is hard, `/ck:panel <question>` has River, Toni and Kai argue it on three different models and writes a memo in `docs/decisions/` showing where they disagree. For example: `/ck:panel Should Trimtail take a deposit when a booking is made?`
 
 ---
 
 ## Part 3: Development cycles
 
-With an approved plan, Trimtail is built one stage at a time. This part follows one stage from start to finish, then covers the quick path for small tasks, testing, cost, and how ck itself reaches you.
+With an approved plan, Kickstand is built one stage at a time. This part follows one stage from start to finish, then covers the quick path for small tasks, testing, cost, and how ck itself reaches you.
 
 A few words first:
 
@@ -288,7 +302,7 @@ Keep one session as the board session for the plan, the place you type `/ck:star
 
 ### A stage session
 
-Click a chip and a new session starts with the stage's title, such as `[R1-P2-S1] [Akira Opus high] Build the booking calendar`. It:
+Click a chip and a new session starts with the stage's title, such as `[R1-P2-S1] [Akira Opus medium] Build the day's route`. It:
 
 1. Checks its own model and effort, and stops to tell you if they are not its stage's.
 2. Works on its own branch, in its own copy of the project.
@@ -314,7 +328,7 @@ ck can write your project's working rules into its `CLAUDE.md`, with `/ck:claude
 Not every change needs a plan. For one small task:
 
 ```
-/ck:do Change the booking button to say "Book a groom"
+/ck:do Change the booking button to say "Book a repair"
 ```
 
 ck replies with a plan of a few lines, such as:
@@ -330,10 +344,10 @@ If the task is too big for the quick path (more than three steps, a choice betwe
 
 ### Tester reports: `/ck:issue`
 
-GitHub is the website where your project's files are kept. It also keeps a list of reported problems and requests, each one called an issue. When someone testing Trimtail sends you a report, paste it after the command: an email, a message, a note from Apple's TestFlight testing app, or a screenshot.
+GitHub is the website where your project's files are kept. It also keeps a list of reported problems and requests, each one called an issue. When someone testing Kickstand sends you a report, paste it after the command: an email, a message, a note from Apple's TestFlight testing app, or a screenshot.
 
 ```
-/ck:issue The booking screen goes blank when I pick Saturday.
+/ck:issue The arrival time stays on "finding your mechanic" after I book.
 ```
 
 ck decides whether it is a bug, a feature or a task (it asks "Bug, feature or task?" if it cannot tell), fills in your project's report form on GitHub, and searches for an issue that already covers it. The draft is shown to you first, with no tester's name, email or phone number in it. Say `file` to send it to GitHub, or say what to change. If an open issue already covers it, the draft is a comment on that issue instead.
@@ -344,7 +358,7 @@ To set up a project on GitHub for this, type `/ck:issue templates`. It writes th
 
 ### Testing, and checking the fixes: `/ck:cards`
 
-A journey card is a written walk through one thing a person does with Trimtail, such as booking a groom, step by step, with what should happen at each row. Cards live in `docs/journeys/`, with a guide in `docs/journeys/README.md`.
+A journey card is a written walk through one thing a person does with Kickstand, such as booking a repair, step by step, with what should happen at each row. Cards live in `docs/journeys/`, with a guide in `docs/journeys/README.md`.
 
 ```
 /ck:cards
