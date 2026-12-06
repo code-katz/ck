@@ -1,6 +1,6 @@
 # ck: Product Roadmap
 
-> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-12-05.
+> Maintained by [claude-roadmap-skill](https://github.com/code-katz/claude-roadmap-skill). Last updated: 2026-12-06.
 
 ---
 
@@ -42,6 +42,7 @@
 - An item plan of the release carries on after the release plan (0.1.43): `plan.py next`, which `/ck:plan` uses to number a new item plan's phases, now counts the release plan, `docs/build-plan.md`, for `R1`; in hireling it prints `R1 5` where it printed `R1 1` ([code-katz/ck#96](https://github.com/code-katz/ck/pull/96)).
 - A README that sells ck (2026-11-17, renewed 2026-12-05, no version change): the front page speaks to Claude users with a product idea who are not developers. It opens with the `/ck: code-katz` banner, the headline "Prompt smarter. Your team does the rest.", five example commands with the persona behind each, and the four selling points as one picture. "What ck does today" lists seven features by the version that last added to them, with no coming or later work, and the full command reference sits below ([code-katz/ck#103](https://github.com/code-katz/ck/pull/103), [#104](https://github.com/code-katz/ck/pull/104), [#124](https://github.com/code-katz/ck/pull/124)).
 - Release notes (2026-12-05, no version change): `RELEASES.md` lists every release, newest first, each linked to an entry with a short name, what it gives you, why where the records say, and its pull request and tag. The release table moved there from this roadmap, and How we work's records and checks rules name it ([code-katz/ck#125](https://github.com/code-katz/ck/pull/125)).
+- A tutorial and a video script (2026-12-05, no version change): `docs/tutorial.md` teaches ck in three parts: how ck works with Claude (personas, commands, review pages, the memory gate, sessions, model and effort), from opportunity to plan (each step with its goal, and a panel naming the product), and development cycles (`/ck:start`, `/ck:do`, `/ck:issue`, `/ck:cards`, `/ck:cost`, releases). It follows one made-up product, Kickstand, a booking app for a mobile bike repair van. `docs/tutorial-video-script.md` turns it into 29 scenes in three chapters, 18 minutes in all, each with what is on screen, the narration and its running time. The README links the tutorial under how to start ([code-katz/ck#127](https://github.com/code-katz/ck/pull/127)).
 - Robin's card loop, `/ck:cards` (0.1.45): when a bug is fixed, Robin re-tests just the steps that caught it and marks it verified or re-opens it. A bug a journey card catches starts with a `Test case:` line naming its rows (`09-D4`), as d20mob's bugs already do; the merge of its fix labels it `to verify`; `/ck:cards verify` lists those bugs and offers one card for a Robin session that re-runs only their cards, stops each at its last named row, and labels each bug `verified` or re-opens it with what Robin saw. Each run rebuilds the project's bug list page from GitHub, with its new pills. d20mob and hireling have both labels; in d20mob the list finds 15 bugs on 9 cards, all closed on 2026-11-19 ([code-katz/ck#109](https://github.com/code-katz/ck/pull/109) to [#113](https://github.com/code-katz/ck/pull/113)).
 - A verify for a group (0.1.46): `/ck:cards verify` takes issue numbers, epics (an epic stands for its sub-issues) or a file, mixed freely, and lists only that group's bugs, with every other issue in it shown as "no card". A bug's row is read from its Test Case issue field first, then its `Test case:` line, and `/ck:issue` fills in the field when the project has one. Asked for when the first real use, re-checking d20mob's epic 728, could not be narrowed to the epic; `verify 728` now lists 3 bugs on 3 cards and 8 with no card ([code-katz/ck#115](https://github.com/code-katz/ck/pull/115)).
 - Tasks and issue forms in `/ck:issue` (0.1.48): a report is a bug, a feature or a task, and a task uses the repository's task form or plain headings (What to do, Why, Done when) with the `(task) ` title. Every bug carries a Test case, its card rows or `none`, and `/ck:cards` reads `none` as no card and rows under a form's Test case box too. `/ck:issue` never sets `to verify` or `verified`. `/ck:issue templates` writes the bug, feature and task forms a repository lacks, adds a Test case box to its bug form, makes the two labels, and lists the issue types and field to add in GitHub's settings, all shown first and written only on `write`. Asked for when d20mob's #980 and #639, two tasks, were filed under the feature form; in d20mob it offers the task form and the bug form's Test case box, and nothing has been written there yet ([code-katz/ck#119](https://github.com/code-katz/ck/pull/119)).
@@ -159,6 +160,24 @@ Later: the code-quality review command; template changes reach projects; the lea
 ---
 
 ## Revision History
+
+## [2026-12-06] A tutorial and a video script
+
+**Change Type:** `complete`
+**Triggered by:** `user`
+**Items Affected:** What works well
+
+### What Changed
+A tutorial for new users is added ([code-katz/ck#127](https://github.com/code-katz/ck/pull/127)): `docs/tutorial.md`, in three parts (how ck works with Claude, from opportunity to plan, development cycles), and `docs/tutorial-video-script.md`, 29 scenes in three chapters, 18 minutes in all. Both follow one made-up product, Kickstand, a booking app for a mobile bike repair van, named in the tutorial by a `/ck:panel` memo. Every step from opportunity to plan states its goal, plain words replace jargon throughout, and the memory gate section says when to pick memory or CLAUDE.md and how Claude reads each. The README links the tutorial under how to start. No version change: only documents changed.
+
+### Why
+You wanted a walkthrough that teaches a new user ck from first idea to shipped change, and a script for a video of it.
+
+### Open Questions Resolved / Added
+- Resolved: video length -> about 15 to 18 minutes, in three chapters; where the tutorial is linked -> one line in the README under how to start; how a product gets its name -> a panel right after the brief, since ck has no naming step.
+- Added: none.
+
+---
 
 ## [2026-12-05] A new README, and release notes in RELEASES.md
 
